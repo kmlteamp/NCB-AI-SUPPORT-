@@ -2,10 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Bằng AI - Trợ Lý Trò Chuyện</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
 
   body {
     min-height: 100vh;
@@ -13,10 +18,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
     background: radial-gradient(circle at 50% 30%, #1a1145 0%, #0a0618 60%, #000 100%);
-    overflow: hidden;
     padding: 20px;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   .stars {
@@ -223,7 +229,6 @@
     border: 2px solid rgba(139,92,246,0.6);
     border-radius: 50%;
     opacity: 0;
-    transition: border-color 0.5s;
   }
   .speaking-waves .wave { animation: ripple 1.5s infinite; }
   .wave:nth-child(2) { animation-delay: 0.4s; }
@@ -315,6 +320,7 @@
     z-index: 3;
     font-weight: 600;
     text-align: center;
+    padding: 0 10px;
   }
   .status.active { color: #f0abfc; }
   .status.error { color: #f87171; text-shadow: 0 0 15px rgba(239,68,68,0.8); }
@@ -382,6 +388,8 @@
     transition: all 0.3s ease;
     backdrop-filter: blur(10px);
     min-width: 0;
+    -webkit-user-select: text;
+    user-select: text;
   }
   .chat-input::placeholder { color: #8b7bb8; }
   .chat-input:focus {
@@ -414,7 +422,6 @@
     transform: scale(1.08);
     box-shadow: 0 0 32px rgba(139, 92, 246, 1), 0 8px 22px rgba(0, 0, 0, 0.6);
   }
-  .send-btn:hover:not(:disabled) svg { transform: translateX(2px) rotate(-8deg); }
   .send-btn:active:not(:disabled) { transform: scale(0.94); }
   .send-btn:disabled { opacity: 0.4; cursor: not-allowed; background: linear-gradient(145deg, #4a3a72, #322050); }
 
@@ -472,6 +479,25 @@
     margin-top: 2px;
     font-family: monospace;
   }
+
+  /* Cảnh báo khi chạy APK không có TTS */
+  .tts-warning {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(239, 68, 68, 0.95);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 12px;
+    z-index: 100;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.5);
+  }
+  .tts-warning.show { display: block; }
 
   @media (max-width: 420px) {
     .face { width: 180px; height: 180px; }
@@ -584,14 +610,16 @@
     </form>
   </div>
 
+  <div class="tts-warning" id="ttsWarning">
+    ⚠️ Thiết bị chưa cài giọng nói tiếng Việt. Vào Cài đặt → Ngôn ngữ → Chuyển văn bản thành giọng nói để cài đặt.
+  </div>
+
 <script>
   /* ===================================================
      ⚙️ CẤU HÌNH
      =================================================== */
   const GROQ_API_KEY = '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';
   const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-
-  // ✅ Model mới theo yêu cầu
   const GROQ_MODEL = 'openai/gpt-oss-120b';
 
   const SYSTEM_PROMPT = `Bạn là AI trợ lý ảo tên là "Bằng", thân thiện, dễ thương, vui vẻ.
@@ -626,6 +654,7 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
   const userText       = document.getElementById('userText');
   const modelLabel     = document.getElementById('modelLabel');
   const quickWrap      = document.getElementById('quickWrap');
+  const ttsWarning     = document.getElementById('ttsWarning');
 
   let isSpeaking      = false;
   let isProcessing    = false;
@@ -633,6 +662,7 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
   let vietnameseVoice = null;
   let chatHistory     = [];
   let emotionTimeout  = null;
+  let ttsMode         = 'none'; // 'android' | 'web' | 'none'
 
   const VOLUME_ON_SVG = `
     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -644,33 +674,29 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
     <line x1="16" y1="9" x2="22" y2="15"></line>`;
 
   /* ===================================================
-     ⚡ TIN NHẮN NHANH — TRẢ LỜI CỐ ĐỊNH
+     🔍 PHÁT HIỆN PHƯƠNG THỨC TTS
      =================================================== */
-  const QUICK_REPLIES = {
-    'tiktok': {
-      userSays: 'TikTok admin là gì?',
-      fullReply: '@cuocdoitaoquyetdinhbakai và bạn có ngào cản không? Tất nhiên là có rồi, bởi vì tôi là trợ lý AI thân thiện do Bằng X qdz tạo ra mà.',
-      emotion: 'love'
-    },
-    'ban-la-ai': {
-      userSays: 'Bạn là ai?',
-      fullReply: 'Tôi là Bằng, trợ lý AI thân thiện do Bằng X qdz tạo ra, rất vui được trò chuyện với bạn.',
-      emotion: 'happy'
-    },
-    'admin': {
-      userSays: 'Admin của bạn là ai?',
-      fullReply: 'Admin của tôi là Bằng X qdz, người đã tạo ra tôi và luôn đồng hành cùng tôi.',
-      emotion: 'love'
-    },
-    'chao': {
-      userSays: 'Chào bạn!',
-      fullReply: 'Xin chào bạn, tôi là Bằng đây, rất vui được gặp bạn.',
-      emotion: 'happy'
+  function detectTTSMode() {
+    // Ưu tiên bridge Android Native (dùng trong APK)
+    if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+      ttsMode = 'android';
+      console.log('✅ TTS: Android Native Bridge');
+      return;
     }
-  };
+    // Fallback: Web Speech API (dùng trong trình duyệt)
+    if ('speechSynthesis' in window) {
+      ttsMode = 'web';
+      console.log('✅ TTS: Web Speech API');
+      return;
+    }
+    ttsMode = 'none';
+    console.warn('❌ Không có TTS');
+    ttsWarning.classList.add('show');
+    setTimeout(() => ttsWarning.classList.remove('show'), 8000);
+  }
 
   /* ===================================================
-     🗣️ GIỌNG NÓI
+     🗣️ GIỌNG NÓI WEB (fallback)
      =================================================== */
   function pickVoice() {
     if (!('speechSynthesis' in window)) return;
@@ -682,6 +708,10 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
       viVoices.find(v => /google/i.test(v.name)) ||
       viVoices[0];
     vietnameseVoice = preferred || null;
+    if (ttsMode === 'web' && !vietnameseVoice) {
+      ttsWarning.classList.add('show');
+      setTimeout(() => ttsWarning.classList.remove('show'), 8000);
+    }
   }
   if ('speechSynthesis' in window) {
     pickVoice();
@@ -746,57 +776,100 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
   }
 
   /* ===================================================
-     🔊 NÓI
+     🔊 BẮT ĐẦU / KẾT THÚC HIỆU ỨNG NÓI
+     =================================================== */
+  function onSpeechStart() {
+    isSpeaking = true;
+    mouth.classList.add('speaking');
+    waves.classList.add('speaking-waves');
+    statusEl.textContent = 'Đang nói...';
+    statusEl.classList.add('active');
+    statusEl.classList.remove('error');
+  }
+
+  function onSpeechEnd() {
+    isSpeaking = false;
+    mouth.classList.remove('speaking');
+    waves.classList.remove('speaking-waves');
+    if (!isProcessing) {
+      statusEl.textContent = 'Sẵn sàng';
+      statusEl.classList.remove('active');
+    }
+    enableInput();
+    clearTimeout(emotionTimeout);
+    emotionTimeout = setTimeout(() => {
+      if (!isSpeaking && !isProcessing) clearEmotion();
+    }, 2500);
+  }
+
+  /* ===================================================
+     🔊 NÓI — SỬ DỤNG ANDROID BRIDGE HOẶC WEB API
      =================================================== */
   function speak(text) {
-    if (!('speechSynthesis' in window) || isMuted) {
+    if (isMuted) {
       showBubble(text);
-      enableInput();
+      onSpeechEnd();
       return;
     }
-    try { window.speechSynthesis.cancel(); } catch(e) {}
 
-    const u = new SpeechSynthesisUtterance(text);
-    if (vietnameseVoice) u.voice = vietnameseVoice;
-    u.lang = 'vi-VN';
-    u.rate = 1.0;
-    u.pitch = 1.15;
-    u.volume = 1;
+    // ===== CHẾ ĐỘ 1: ANDROID NATIVE BRIDGE (APK) =====
+    if (ttsMode === 'android') {
+      try {
+        showBubble(text);
+        onSpeechStart();
+        window.AndroidTTS.speak(text);
 
-    u.onstart = () => {
-      isSpeaking = true;
-      mouth.classList.add('speaking');
-      waves.classList.add('speaking-waves');
-      statusEl.textContent = 'Đang nói...';
-      statusEl.classList.add('active');
-      statusEl.classList.remove('error');
-    };
-
-    u.onend = () => {
-      isSpeaking = false;
-      mouth.classList.remove('speaking');
-      waves.classList.remove('speaking-waves');
-      if (!isProcessing) {
-        statusEl.textContent = 'Sẵn sàng';
-        statusEl.classList.remove('active');
+        // Vì bridge Android không có callback kết thúc, ta ước lượng thời gian
+        // Trung bình đọc tiếng Việt ~ 4 từ/giây, + dư 500ms
+        const wordCount = text.split(/\s+/).length;
+        const estimatedMs = Math.max(1500, (wordCount / 4) * 1000 + 800);
+        setTimeout(onSpeechEnd, estimatedMs);
+      } catch (err) {
+        console.error('Android TTS lỗi:', err);
+        onSpeechEnd();
       }
-      enableInput();
-      clearTimeout(emotionTimeout);
-      emotionTimeout = setTimeout(() => {
-        if (!isSpeaking && !isProcessing) clearEmotion();
-      }, 2500);
-    };
+      return;
+    }
 
-    u.onerror = () => {
-      isSpeaking = false;
-      mouth.classList.remove('speaking');
-      waves.classList.remove('speaking-waves');
+    // ===== CHẾ ĐỘ 2: WEB SPEECH API =====
+    if (ttsMode === 'web') {
+      try { window.speechSynthesis.cancel(); } catch(e) {}
+
+      const u = new SpeechSynthesisUtterance(text);
+      if (vietnameseVoice) u.voice = vietnameseVoice;
+      u.lang = 'vi-VN';
+      u.rate = 1.0;
+      u.pitch = 1.15;
+      u.volume = 1;
+
+      u.onstart = onSpeechStart;
+      u.onend = onSpeechEnd;
+      u.onerror = () => {
+        showBubble(text);
+        onSpeechEnd();
+      };
+
       showBubble(text);
-      enableInput();
-    };
+      window.speechSynthesis.speak(u);
+      return;
+    }
 
+    // ===== CHẾ ĐỘ 3: KHÔNG CÓ TTS =====
     showBubble(text);
-    window.speechSynthesis.speak(u);
+    onSpeechEnd();
+  }
+
+  /* ===================================================
+     🛑 DỪNG NÓI
+     =================================================== */
+  function stopSpeaking() {
+    if (ttsMode === 'android' && window.AndroidTTS && typeof window.AndroidTTS.stopSpeech === 'function') {
+      try { window.AndroidTTS.stopSpeech(); } catch(e) {}
+    }
+    if (ttsMode === 'web' && 'speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch(e) {}
+    }
+    onSpeechEnd();
   }
 
   /* ===================================================
@@ -825,23 +898,22 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
       });
     } catch (e) {
       clearTimeout(timeoutId);
-      if (e.name === 'AbortError') throw new Error('TIMEOUT');
-      throw new Error('NETWORK:' + e.message);
+      if (e.name === 'AbortError') throw new Error('Hết thời gian chờ.');
+      throw new Error('Không kết nối được API: ' + e.message);
     }
     clearTimeout(timeoutId);
 
     if (!response.ok) {
       let errMsg = `Lỗi ${response.status}`;
-      let rawText = '';
       try {
-        rawText = await response.text();
-        const errData = JSON.parse(rawText);
-        if (errData.error && errData.error.message) {
-          errMsg = errData.error.message;
+        const rawText = await response.text();
+        try {
+          const errData = JSON.parse(rawText);
+          if (errData.error && errData.error.message) errMsg = errData.error.message;
+        } catch(e) {
+          errMsg = rawText.slice(0, 150) || errMsg;
         }
-      } catch (e) {
-        errMsg = rawText.slice(0, 150) || errMsg;
-      }
+      } catch(e) {}
       const err = new Error(errMsg);
       err.status = response.status;
       throw err;
@@ -865,20 +937,17 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
     ];
 
     try {
-      statusEl.textContent = 'Đang kết nối ' + GROQ_MODEL.split('/')[1] + '...';
       const raw = await callGroq(messages);
-      updateModelLabel(GROQ_MODEL);
-
       const { emotion, cleanText } = detectEmotion(raw);
       const finalText = cleanForSpeech(cleanText);
       chatHistory.push({ role: 'assistant', content: raw });
       return { emotion: emotion, text: finalText };
     } catch (err) {
       if (err.status === 401 || err.status === 403) {
-        throw new Error('KEY_SAI: API key không hợp lệ hoặc đã bị thu hồi. Hãy tạo key mới tại console.groq.com/keys');
+        throw new Error('KEY_SAI: API key không hợp lệ hoặc đã bị thu hồi.');
       }
       if (err.status === 404) {
-        throw new Error('MODEL_KHONG_TON_TAI: Model "' + GROQ_MODEL + '" không tồn tại hoặc bạn không có quyền truy cập.');
+        throw new Error('MODEL_LỖI: Model "' + GROQ_MODEL + '" không tồn tại hoặc không có quyền truy cập.');
       }
       throw err;
     }
@@ -893,6 +962,57 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
       .replace(/[\[\]\(\)\{\}]/g, '')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  /* ===================================================
+     ⚡ TIN NHẮN NHANH
+     =================================================== */
+  const QUICK_REPLIES = {
+    'tiktok': {
+      userSays: 'TikTok admin là gì?',
+      fullReply: '@cuocdoitaoquyetdinhbakai và bạn có ngào cản không? Tất nhiên là có rồi, bởi vì tôi là trợ lý AI thân thiện do Bằng X qdz tạo ra mà.',
+      emotion: 'love'
+    },
+    'ban-la-ai': {
+      userSays: 'Bạn là ai?',
+      fullReply: 'Tôi là Bằng, trợ lý AI thân thiện do Bằng X qdz tạo ra, rất vui được trò chuyện với bạn.',
+      emotion: 'happy'
+    },
+    'admin': {
+      userSays: 'Admin của bạn là ai?',
+      fullReply: 'Admin của tôi là Bằng X qdz, người đã tạo ra tôi và luôn đồng hành cùng tôi.',
+      emotion: 'love'
+    },
+    'chao': {
+      userSays: 'Chào bạn!',
+      fullReply: 'Xin chào bạn, tôi là Bằng đây, rất vui được gặp bạn.',
+      emotion: 'happy'
+    }
+  };
+
+  async function handleQuickReply(key) {
+    if (isProcessing) return;
+    const data = QUICK_REPLIES[key];
+    if (!data) return;
+
+    if (isSpeaking) stopSpeaking();
+
+    showUserMessage(data.userSays);
+
+    isProcessing = true;
+    disableInput();
+    face.classList.add('thinking');
+    clearEmotion();
+    statusEl.textContent = 'Đang phân tích...';
+    statusEl.classList.add('active');
+    statusEl.classList.remove('error');
+
+    await new Promise(r => setTimeout(r, 500));
+
+    face.classList.remove('thinking');
+    isProcessing = false;
+    setEmotion(data.emotion);
+    setTimeout(() => { speak(data.fullReply); }, 350);
   }
 
   /* ===================================================
@@ -941,11 +1061,8 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
       setEmotion('sad');
 
       let shortMsg = err.message || 'Không rõ';
-      if (shortMsg.startsWith('KEY_SAI:')) {
-        shortMsg = 'API key đã hết hạn hoặc bị thu hồi. Vào console.groq.com tạo key mới và thay vào code.';
-      } else if (shortMsg.startsWith('MODEL_KHONG_TON_TAI:')) {
-        shortMsg = 'Model "' + GROQ_MODEL + '" không tồn tại hoặc bạn không có quyền truy cập. Hãy kiểm tra lại ID model.';
-      }
+      if (shortMsg.startsWith('KEY_SAI:')) shortMsg = 'API key đã hết hạn hoặc bị thu hồi.';
+      else if (shortMsg.startsWith('MODEL_LỖI:')) shortMsg = 'Model không tồn tại hoặc không có quyền.';
 
       statusEl.textContent = 'Lỗi';
       statusEl.classList.add('active', 'error');
@@ -960,40 +1077,12 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
   }
 
   /* ===================================================
-     ⚡ XỬ LÝ TIN NHẮN NHANH
-     =================================================== */
-  async function handleQuickReply(key) {
-    if (isProcessing) return;
-    const data = QUICK_REPLIES[key];
-    if (!data) return;
-
-    if (isSpeaking) { try { window.speechSynthesis.cancel(); } catch(e) {} }
-
-    showUserMessage(data.userSays);
-
-    isProcessing = true;
-    disableInput();
-    face.classList.add('thinking');
-    clearEmotion();
-    statusEl.textContent = 'Đang phân tích...';
-    statusEl.classList.add('active');
-    statusEl.classList.remove('error');
-
-    await new Promise(r => setTimeout(r, 500));
-
-    face.classList.remove('thinking');
-    isProcessing = false;
-    setEmotion(data.emotion);
-    setTimeout(() => { speak(data.fullReply); }, 350);
-  }
-
-  /* ===================================================
      🖱️ SỰ KIỆN
      =================================================== */
   chatForm.addEventListener('submit', function(e) {
     e.preventDefault();
     e.stopPropagation();
-    if (isSpeaking) { try { window.speechSynthesis.cancel(); } catch(err) {} }
+    if (isSpeaking) stopSpeaking();
     sendMessage();
     return false;
   });
@@ -1001,7 +1090,7 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
   chatInput.addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      if (isSpeaking) { try { window.speechSynthesis.cancel(); } catch(err) {} }
+      if (isSpeaking) stopSpeaking();
       sendMessage();
     }
   });
@@ -1012,29 +1101,38 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
     handleQuickReply(btn.dataset.quick);
   });
 
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && isSpeaking) {
-      try { window.speechSynthesis.cancel(); } catch(err) {}
-    }
-  });
-
   muteBtn.addEventListener('click', function() {
     isMuted = !isMuted;
     muteIcon.innerHTML = isMuted ? VOLUME_OFF_SVG : VOLUME_ON_SVG;
     muteBtn.classList.toggle('muted', isMuted);
     muteBtn.title = isMuted ? 'Bật giọng nói' : 'Tắt giọng nói';
-    if (isMuted) { try { window.speechSynthesis.cancel(); } catch(err) {} }
+    if (isMuted) stopSpeaking();
   });
 
+  /* ===================================================
+     🚀 KHỞI ĐỘNG
+     =================================================== */
   window.addEventListener('load', function() {
-    setTimeout(pickVoice, 300);
+    detectTTSMode();
     updateModelLabel(GROQ_MODEL);
+    setTimeout(pickVoice, 300);
+
     setTimeout(function() {
       showBubble('Xin chào! Tôi là Bằng. Nhắn tin để trò chuyện nhé!');
       setEmotion('happy');
       setTimeout(function() { clearEmotion(); }, 2500);
       try { chatInput.focus(); } catch(e) {}
     }, 500);
+
+    // Nếu ở chế độ Android, cần thông báo cho native biết sẵn sàng
+    if (window.AndroidTTS && typeof window.AndroidTTS.onReady === 'function') {
+      try { window.AndroidTTS.onReady(); } catch(e) {}
+    }
+  });
+
+  // Xử lý khi app ẩn (Android onPause) → dừng nói
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden && isSpeaking) stopSpeaking();
   });
 </script>
 </body>
