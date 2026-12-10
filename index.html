@@ -319,7 +319,6 @@
   .status.active { color: #f0abfc; }
   .status.error { color: #f87171; text-shadow: 0 0 15px rgba(239,68,68,0.8); }
 
-  /* ===== 4 TIN NHẮN NHANH ===== */
   .quick-wrap {
     margin-top: 20px;
     width: 100%;
@@ -356,17 +355,8 @@
     box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
   }
   .quick-btn:active:not(:disabled) { transform: translateY(0); }
-  .quick-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-  .quick-btn svg {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-    stroke-width: 2;
-    opacity: 0.8;
-  }
+  .quick-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .quick-btn svg { width: 14px; height: 14px; flex-shrink: 0; stroke-width: 2; opacity: 0.8; }
 
   .input-wrap {
     margin-top: 12px;
@@ -419,23 +409,14 @@
       inset 0 -2px 8px rgba(0, 0, 0, 0.3);
     transition: all 0.25s ease;
   }
-  .send-btn svg {
-    width: 22px;
-    height: 22px;
-    stroke-width: 2.2;
-    transition: transform 0.25s;
-  }
+  .send-btn svg { width: 22px; height: 22px; stroke-width: 2.2; transition: transform 0.25s; }
   .send-btn:hover:not(:disabled) {
     transform: scale(1.08);
     box-shadow: 0 0 32px rgba(139, 92, 246, 1), 0 8px 22px rgba(0, 0, 0, 0.6);
   }
   .send-btn:hover:not(:disabled) svg { transform: translateX(2px) rotate(-8deg); }
   .send-btn:active:not(:disabled) { transform: scale(0.94); }
-  .send-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    background: linear-gradient(145deg, #4a3a72, #322050);
-  }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; background: linear-gradient(145deg, #4a3a72, #322050); }
 
   .mute-btn {
     position: fixed;
@@ -517,7 +498,7 @@
   <div class="name-badge">
     <div class="ai-name">BẰNG AI</div>
     <div class="admin-name">Admin: Bằng X qdz</div>
-    <div class="model-name" id="modelLabel">model: ...</div>
+    <div class="model-name" id="modelLabel">model: openai/gpt-oss-120b</div>
   </div>
 
   <button class="mute-btn" id="muteBtn" title="Bật/tắt giọng nói">
@@ -559,7 +540,6 @@
 
     <div class="status" id="status">Sẵn sàng</div>
 
-    <!-- 4 TIN NHẮN NHANH -->
     <div class="quick-wrap" id="quickWrap">
       <button class="quick-btn" data-quick="tiktok" type="button">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -594,13 +574,7 @@
     </div>
 
     <form class="input-wrap" id="chatForm" autocomplete="off">
-      <input
-        type="text"
-        class="chat-input"
-        id="chatInput"
-        placeholder="Nhắn tin cho Bằng..."
-        maxlength="500"
-      />
+      <input type="text" class="chat-input" id="chatInput" placeholder="Nhắn tin cho Bằng..." maxlength="500" />
       <button type="submit" class="send-btn" id="sendBtn" title="Gửi tin nhắn">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -614,19 +588,11 @@
   /* ===================================================
      ⚙️ CẤU HÌNH
      =================================================== */
-  // ⚠️ THAY KEY MỚI TẠI: https://console.groq.com/keys
   const GROQ_API_KEY = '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';
   const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
-  const MODEL_LIST = [
-    'llama-3.3-70b-versatile',
-    'llama-3.1-8b-instant',
-    'llama3-8b-8192',
-    'llama3-70b-8192',
-    'gemma2-9b-it'
-  ];
-
-  let activeModel = MODEL_LIST[0];
+  // ✅ Model mới theo yêu cầu
+  const GROQ_MODEL = 'openai/gpt-oss-120b';
 
   const SYSTEM_PROMPT = `Bạn là AI trợ lý ảo tên là "Bằng", thân thiện, dễ thương, vui vẻ.
 Admin của bạn là "Bằng X qdz".
@@ -683,25 +649,21 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
   const QUICK_REPLIES = {
     'tiktok': {
       userSays: 'TikTok admin là gì?',
-      aiSays: '@cuocdoitaoquyetdinhbakai và bạn có ngào cản không?',
       fullReply: '@cuocdoitaoquyetdinhbakai và bạn có ngào cản không? Tất nhiên là có rồi, bởi vì tôi là trợ lý AI thân thiện do Bằng X qdz tạo ra mà.',
       emotion: 'love'
     },
     'ban-la-ai': {
       userSays: 'Bạn là ai?',
-      aiSays: 'Tôi là Bằng, trợ lý AI thân thiện do Bằng X qdz tạo ra, rất vui được trò chuyện với bạn.',
       fullReply: 'Tôi là Bằng, trợ lý AI thân thiện do Bằng X qdz tạo ra, rất vui được trò chuyện với bạn.',
       emotion: 'happy'
     },
     'admin': {
       userSays: 'Admin của bạn là ai?',
-      aiSays: 'Admin của tôi là Bằng X qdz, người đã tạo ra tôi và luôn đồng hành cùng tôi.',
       fullReply: 'Admin của tôi là Bằng X qdz, người đã tạo ra tôi và luôn đồng hành cùng tôi.',
       emotion: 'love'
     },
     'chao': {
       userSays: 'Chào bạn!',
-      aiSays: 'Xin chào bạn, tôi là Bằng đây, rất vui được gặp bạn.',
       fullReply: 'Xin chào bạn, tôi là Bằng đây, rất vui được gặp bạn.',
       emotion: 'happy'
     }
@@ -840,7 +802,7 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
   /* ===================================================
      🧠 GỌI GROQ API
      =================================================== */
-  async function callGroq(modelName, messages) {
+  async function callGroq(messages) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 25000);
 
@@ -853,7 +815,7 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
           'Authorization': `Bearer ${GROQ_API_KEY}`
         },
         body: JSON.stringify({
-          model: modelName,
+          model: GROQ_MODEL,
           messages: messages,
           temperature: 0.85,
           max_tokens: 220,
@@ -902,31 +864,24 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
       ...chatHistory
     ];
 
-    let lastError = null;
-    const tryOrder = [activeModel, ...MODEL_LIST.filter(m => m !== activeModel)];
+    try {
+      statusEl.textContent = 'Đang kết nối ' + GROQ_MODEL.split('/')[1] + '...';
+      const raw = await callGroq(messages);
+      updateModelLabel(GROQ_MODEL);
 
-    for (const model of tryOrder) {
-      try {
-        statusEl.textContent = 'Đang thử ' + model.split('-')[0] + '...';
-        const raw = await callGroq(model, messages);
-        activeModel = model;
-        updateModelLabel(model);
-
-        const { emotion, cleanText } = detectEmotion(raw);
-        const finalText = cleanForSpeech(cleanText);
-        chatHistory.push({ role: 'assistant', content: raw });
-        return { emotion: emotion, text: finalText, model: model };
-      } catch (err) {
-        lastError = err;
-        console.warn('Model thất bại:', model, '-', err.message);
-        if (err.status === 401 || err.status === 403) {
-          throw new Error('KEY_SAI: API key không hợp lệ hoặc đã bị thu hồi. Hãy tạo key mới tại console.groq.com/keys');
-        }
-        continue;
+      const { emotion, cleanText } = detectEmotion(raw);
+      const finalText = cleanForSpeech(cleanText);
+      chatHistory.push({ role: 'assistant', content: raw });
+      return { emotion: emotion, text: finalText };
+    } catch (err) {
+      if (err.status === 401 || err.status === 403) {
+        throw new Error('KEY_SAI: API key không hợp lệ hoặc đã bị thu hồi. Hãy tạo key mới tại console.groq.com/keys');
       }
+      if (err.status === 404) {
+        throw new Error('MODEL_KHONG_TON_TAI: Model "' + GROQ_MODEL + '" không tồn tại hoặc bạn không có quyền truy cập.');
+      }
+      throw err;
     }
-    const finalMsg = lastError && lastError.message ? lastError.message : 'Không rõ';
-    throw new Error('Tất cả model đều thất bại. ' + finalMsg);
   }
 
   function cleanForSpeech(text) {
@@ -988,6 +943,8 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
       let shortMsg = err.message || 'Không rõ';
       if (shortMsg.startsWith('KEY_SAI:')) {
         shortMsg = 'API key đã hết hạn hoặc bị thu hồi. Vào console.groq.com tạo key mới và thay vào code.';
+      } else if (shortMsg.startsWith('MODEL_KHONG_TON_TAI:')) {
+        shortMsg = 'Model "' + GROQ_MODEL + '" không tồn tại hoặc bạn không có quyền truy cập. Hãy kiểm tra lại ID model.';
       }
 
       statusEl.textContent = 'Lỗi';
@@ -1012,7 +969,6 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
 
     if (isSpeaking) { try { window.speechSynthesis.cancel(); } catch(e) {} }
 
-    // Hiện câu user
     showUserMessage(data.userSays);
 
     isProcessing = true;
@@ -1023,7 +979,6 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
     statusEl.classList.add('active');
     statusEl.classList.remove('error');
 
-    // Giả lập suy nghĩ 500ms cho sinh động
     await new Promise(r => setTimeout(r, 500));
 
     face.classList.remove('thinking');
@@ -1051,12 +1006,10 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
     }
   });
 
-  // Gắn sự kiện cho 4 nút tin nhắn nhanh
   quickWrap.addEventListener('click', function(e) {
     const btn = e.target.closest('.quick-btn');
     if (!btn || btn.disabled) return;
-    const key = btn.dataset.quick;
-    handleQuickReply(key);
+    handleQuickReply(btn.dataset.quick);
   });
 
   document.addEventListener('keydown', function(e) {
@@ -1075,7 +1028,7 @@ Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
 
   window.addEventListener('load', function() {
     setTimeout(pickVoice, 300);
-    updateModelLabel(activeModel);
+    updateModelLabel(GROQ_MODEL);
     setTimeout(function() {
       showBubble('Xin chào! Tôi là Bằng. Nhắn tin để trò chuyện nhé!');
       setEmotion('happy');
