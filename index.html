@@ -3,2063 +3,912 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="google-site-verification" content="googleb1c169c68b84792a" />
-
-<title>NCB AI SUPPORT</title>
-<meta property="og:site_name" content="NCB AI SUPPORT">
-<meta property="og:title" content="NCB AI SUPPORT">
-<meta property="og:description" content="Trung tâm hỗ trợ NCB AI — Gửi báo cáo lỗi và yêu cầu hỗ trợ.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ncb-ai-supportt.vercel.app/">
-<meta property="og:image" content="https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NCB AI SUPPORT">
-<meta name="twitter:description" content="Trung tâm hỗ trợ NCB AI — Gửi báo cáo lỗi và yêu cầu hỗ trợ.">
-<meta name="twitter:image" content="https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png">
-
-<link rel="icon" type="image/png" href="https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png">
-<link rel="shortcut icon" href="https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png">
-<link rel="apple-touch-icon" href="https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "NCB AI SUPPORT",
-  "url": "https://ncb-ai-supportt.vercel.app/",
-  "image": "https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png",
-  "description": "Trung tâm hỗ trợ NCB AI — Gửi báo cáo lỗi và yêu cầu hỗ trợ.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "NCB AI SUPPORT",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png"
-    }
-  }
-}
-</script>
-
+<title>Bằng AI - Trợ Lý Giọng Nói</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif;padding:18px 14px}
-.container{max-width:520px;margin:auto}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-img{
-  -webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;
-  -ms-user-select:none;user-select:none;-webkit-user-drag:none;
-  -khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;
-}
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at 50% 30%, #1a1145 0%, #0a0618 60%, #000 100%);
+    overflow: hidden;
+    padding: 20px;
+  }
 
-/* ===== GATE ===== */
-#ncbGate{
-  position:fixed;inset:0;z-index:20000;
-  background:#000;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:24px;gap:18px;text-align:center;
-}
-#ncbGate.hidden{display:none}
+  /* Nền sao */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 70% 20%, #a78bfa, transparent),
+      radial-gradient(1.5px 1.5px at 40% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 85% 60%, #60a5fa, transparent),
+      radial-gradient(2px 2px at 10% 80%, #f0abfc, transparent),
+      radial-gradient(1px 1px at 55% 45%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90% 85%, #a78bfa, transparent);
+    animation: twinkle 4s infinite alternate;
+  }
+  @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 1; } }
 
-.gate-verify-box{
-  background:#000;
-  border:2px solid #3b82f6;
-  border-radius:18px;
-  width:min(360px,100%);
-  padding:26px 22px 22px;
-  display:flex;flex-direction:column;align-items:center;
-  gap:14px;
-  box-shadow:0 0 0 4px #0d1729, 0 20px 60px #000d, 0 0 40px #2563eb44;
-  animation:modalIn .3s ease;
-}
-.gate-verify-logo{
-  width:72px;height:72px;border-radius:20px;overflow:hidden;
-  background:linear-gradient(135deg,#2563eb,#7c3aed);
-  box-shadow:0 5px 22px #2563eb55;
-}
-.gate-verify-logo img{width:100%;height:100%;object-fit:cover;display:block}
-.gate-verify-title{
-  font-size:14px;font-weight:bold;color:#60a5fa;
-  letter-spacing:.5px;text-transform:uppercase;
-  text-align:center;line-height:1.4;
-}
-.gate-verify-desc{
-  font-size:13px;color:#94a3b8;line-height:1.55;
-  text-align:center;
-}
-#ncbGateTurnstile{
-  display:flex;justify-content:center;
-  min-height:65px;width:100%;
-}
-#ncbGateStatus{color:#60a5fa;font-size:13px;min-height:18px;text-align:center}
-#ncbGateStatus.error{color:#f87171}
-.gate-site-id{
-  font-family:monospace;font-size:11px;color:#475569;
-  margin-top:6px;letter-spacing:.3px;word-break:break-all;
-}
+  .ai-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+  }
 
-#ncbMain{display:none}
-#ncbMain.unlocked{display:block; padding-bottom:100px}
+  .ai-glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 380px;
+    height: 380px;
+    transform: translate(-50%, -25%);
+    background: radial-gradient(circle, rgba(139,92,246,0.4), transparent 70%);
+    border-radius: 50%;
+    filter: blur(20px);
+    animation: pulse 3s ease-in-out infinite;
+    pointer-events: none;
+    transition: background 0.6s ease;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%,-25%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%,-25%) scale(1.15); opacity: 1; }
+  }
 
-.header{display:flex;align-items:center;gap:12px;margin:10px 0 35px}
-.logo{
-  width:48px;height:48px;border-radius:15px;overflow:hidden;position:relative;
-  background:linear-gradient(135deg,#2563eb,#7c3aed);
-  box-shadow:0 3px 12px #2563eb44;flex-shrink:0;
-}
-.logo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:15px;pointer-events:none}
-.header small{color:#94a3b8}
+  /* ===== MẶT AI ===== */
+  .face {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    background: linear-gradient(145deg, #2b1e5c, #140b2e);
+    border-radius: 50%;
+    box-shadow:
+      0 0 40px rgba(139,92,246,0.6),
+      inset 0 0 40px rgba(139,92,246,0.3),
+      inset 0 -10px 30px rgba(0,0,0,0.6);
+    border: 2px solid rgba(167,139,250,0.5);
+    animation: float 4s ease-in-out infinite;
+    z-index: 2;
+    flex-shrink: 0;
+    transition: box-shadow 0.6s ease, border-color 0.6s ease;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
 
-h1{font-size:27px;margin-bottom:8px}
-.desc{color:#94a3b8;line-height:1.6}
+  /* Lông mày */
+  .eyebrow {
+    position: absolute;
+    width: 34px;
+    height: 5px;
+    background: #a78bfa;
+    border-radius: 5px;
+    box-shadow: 0 0 8px rgba(167,139,250,0.6);
+    transition: all 0.4s ease;
+    z-index: 3;
+  }
+  .eyebrow.left  { top: 42px; left: 46px; transform-origin: right center; }
+  .eyebrow.right { top: 42px; right: 46px; transform-origin: left center; }
 
-/* ===== CARDS ===== */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
-.card{
-  background:#111c30;border:1px solid #26344e;padding:17px;border-radius:15px;
-  color:white;text-align:left;cursor:pointer;
-  transition:transform .15s ease, border-color .2s ease, background .2s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-.card:hover{border-color:#3b82f6;background:#16263f;transform:translateY(-2px)}
-.card:active{transform:translateY(0)}
-.card b{display:block;margin-bottom:6px;font-size:15px}
-.card small{color:#94a3b8;font-size:12px}
+  /* Mắt */
+  .eyes {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 46px;
+    transition: all 0.4s ease;
+  }
+  .eye {
+    width: 42px;
+    height: 52px;
+    background: radial-gradient(circle at 40% 35%, #a5f3fc, #38bdf8 40%, #1e3a8a);
+    border-radius: 50%;
+    box-shadow: 0 0 15px #38bdf8, 0 0 30px #6366f1, inset 0 0 10px rgba(0,0,0,0.4);
+    position: relative;
+    animation: blink 4s infinite;
+    transform-origin: center;
+    transition: all 0.4s ease;
+  }
+  .eye::after {
+    content: '';
+    position: absolute;
+    top: 11px; left: 11px;
+    width: 13px; height: 13px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    filter: blur(1px);
+    transition: all 0.4s ease;
+  }
+  .eye.right { animation-delay: 0.1s; }
+  @keyframes blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    94%, 96% { transform: scaleY(0.08); }
+  }
 
-.panel{background:#111827;border:1px solid #26344e;padding:20px;border-radius:18px;scroll-margin-top:20px}
-label{display:block;margin:16px 0 8px;font-size:14px}
-label .required-star{color:#ef4444;margin-left:3px}
-input,select,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid #34445d;background:#0b1424;color:white;outline:none;font-size:15px}
-textarea{height:120px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:#3b82f6}
-input.invalid,textarea.invalid,select.invalid{border-color:#ef4444 !important;background:#1a0f14}
-button{border:0;cursor:pointer;font-family:inherit}
-.sendButton{width:100%;border-radius:11px;padding:15px;background:#2563eb;color:white;font-weight:bold;font-size:16px;margin-top:20px}
-.sendButton:disabled{opacity:.5;cursor:not-allowed;background:#334155}
+  /* Miệng */
+  .mouth {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 11px;
+    background: #a78bfa;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 0 12px #8b5cf6, inset 0 -3px 6px rgba(0,0,0,0.4);
+    transition: all 0.35s ease;
+  }
+  .mouth.speaking { animation: talk 0.22s infinite alternate; }
+  @keyframes talk {
+    0% { height: 10px; border-radius: 0 0 30px 30px; }
+    100% { height: 38px; border-radius: 0 0 50px 50px; }
+  }
 
-.accessButton{
-  display:flex;align-items:center;justify-content:center;
-  width:100%;margin-top:18px;padding:16px;
-  background:linear-gradient(135deg,#16a34a,#22c55e);
-  color:#fff;text-align:center;text-decoration:none;
-  font-weight:bold;font-size:16px;border-radius:12px;
-  box-shadow:0 4px 18px #22c55e66;
-  transition:transform .2s ease, box-shadow .2s ease;letter-spacing:.3px;
-  -webkit-touch-callout:none;
-  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
-  -webkit-tap-highlight-color:transparent;
-}
-.accessButton:hover{transform:translateY(-2px);box-shadow:0 8px 26px #22c55e99;background:linear-gradient(135deg,#15803d,#16a34a)}
-.accessButton:active{transform:translateY(0)}
+  /* ===== CẢM XÚC ===== */
 
-.footer{text-align:center;color:#64748b;font-size:12px;margin-top:25px}
-.footer .site-id{color:#475569;font-size:11px;margin-top:6px;font-family:monospace;word-break:break-all}
+  /* VUI */
+  .face.emotion-happy { box-shadow: 0 0 60px rgba(34,197,94,0.8), inset 0 0 40px rgba(34,197,94,0.3), inset 0 -10px 30px rgba(0,0,0,0.6); border-color: #22c55e; }
+  .face.emotion-happy .eye { background: radial-gradient(circle at 40% 35%, #bbf7d0, #22c55e 40%, #14532d); box-shadow: 0 0 20px #22c55e, 0 0 40px #4ade80; }
+  .face.emotion-happy .mouth { width: 70px; height: 26px; border-radius: 0 0 50px 50px; background: #4ade80; box-shadow: 0 0 15px #22c55e; }
+  .face.emotion-happy ~ .ai-glow,
+  .ai-glow.happy { background: radial-gradient(circle, rgba(34,197,94,0.5), transparent 70%); }
+  .face.emotion-happy .eyebrow { transform: rotate(-8deg); background: #4ade80; }
+  .face.emotion-happy .eyebrow.right { transform: rotate(8deg); }
 
-#reportQuotaBadge{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px 14px;margin-bottom:14px;
-  background:#0b1424;border:1px solid #34445d;border-radius:10px;
-  font-size:13px;color:#94a3b8;
-}
-#reportQuotaBadge b{color:#60a5fa;font-size:14px}
-#reportQuotaBadge.limit-reached{border-color:#ef4444;background:#2a1416}
-#reportQuotaBadge.limit-reached b{color:#f87171}
+  /* BUỒN */
+  .face.emotion-sad { box-shadow: 0 0 60px rgba(59,130,246,0.7), inset 0 0 40px rgba(59,130,246,0.25), inset 0 -10px 30px rgba(0,0,0,0.6); border-color: #3b82f6; }
+  .face.emotion-sad .eye { background: radial-gradient(circle at 40% 35%, #bfdbfe, #3b82f6 40%, #1e3a8a); box-shadow: 0 0 20px #3b82f6, 0 0 35px #60a5fa; height: 46px; }
+  .face.emotion-sad .mouth { width: 44px; height: 8px; border-radius: 30px 30px 0 0; background: #60a5fa; box-shadow: 0 0 10px #3b82f6; }
+  .ai-glow.sad { background: radial-gradient(circle, rgba(59,130,246,0.5), transparent 70%); }
+  .face.emotion-sad .eyebrow { background: #60a5fa; }
+  .face.emotion-sad .eyebrow.left { transform: rotate(15deg); }
+  .face.emotion-sad .eyebrow.right { transform: rotate(-15deg); }
 
-#ncbNotifications{position:fixed;top:15px;right:12px;width:min(340px,calc(100vw - 24px));z-index:10001;display:flex;flex-direction:column;gap:10px;pointer-events:none}
-.ncbNotice{background:#111c30;border:1px solid #3b82f6;border-radius:14px;padding:15px;color:white;box-shadow:0 8px 25px #0008;animation:noticeIn .35s ease;pointer-events:auto;overflow-wrap:anywhere}
-.ncbNotice b{color:#60a5fa;display:block;margin-bottom:8px}
-.ncbNotice small{display:block;color:#94a3b8;margin-top:8px}
-.ncbNotice.success{border-color:#22c55e}
-.ncbNotice.error{border-color:#ef4444}
-.ncbNotice.success b{color:#4ade80}
-.ncbNotice.error b{color:#f87171}
-@keyframes noticeIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+  /* NGẠC NHIÊN */
+  .face.emotion-surprised { box-shadow: 0 0 70px rgba(251,191,36,0.9), inset 0 0 40px rgba(251,191,36,0.3), inset 0 -10px 30px rgba(0,0,0,0.6); border-color: #fbbf24; animation: float 4s ease-in-out infinite, surprise 0.5s ease; }
+  @keyframes surprise {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  .face.emotion-surprised .eye { width: 48px; height: 60px; background: radial-gradient(circle at 40% 35%, #fef3c7, #fbbf24 40%, #78350f); box-shadow: 0 0 22px #fbbf24, 0 0 45px #f59e0b; }
+  .face.emotion-surprised .eye::after { width: 16px; height: 16px; }
+  .face.emotion-surprised .mouth { width: 32px; height: 32px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 18px #f59e0b; }
+  .ai-glow.surprised { background: radial-gradient(circle, rgba(251,191,36,0.55), transparent 70%); }
+  .face.emotion-surprised .eyebrow { transform: translateY(-8px); background: #fbbf24; }
 
-/* =========================================================
-   NÚT CÀI ĐẶT
-   ========================================================= */
-#ncbSettingsBtn{
-  position:fixed;top:16px;right:16px;
-  width:52px;height:52px;border-radius:14px;
-  border:2px solid #60a5fa;background:#0d1729;
-  color:#60a5fa;
-  display:none;
-  align-items:center;justify-content:center;
-  z-index:9999;cursor:pointer;
-  box-shadow:0 5px 20px #2563eb55, 0 0 0 3px #0d1729;
-  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-#ncbSettingsBtn:hover{background:#13213a;box-shadow:0 8px 26px #2563eb88, 0 0 0 3px #0d1729}
-#ncbSettingsBtn:active{transform:scale(.94)}
-#ncbSettingsBtn svg{width:26px;height:26px;display:block}
+  /* GIẬN */
+  .face.emotion-angry { box-shadow: 0 0 65px rgba(239,68,68,0.85), inset 0 0 40px rgba(239,68,68,0.3), inset 0 -10px 30px rgba(0,0,0,0.6); border-color: #ef4444; }
+  .face.emotion-angry .eye { background: radial-gradient(circle at 40% 35%, #fecaca, #ef4444 40%, #7f1d1d); box-shadow: 0 0 20px #ef4444, 0 0 40px #f87171; }
+  .face.emotion-angry .mouth { width: 52px; height: 10px; border-radius: 30px 30px 0 0; background: #f87171; box-shadow: 0 0 12px #ef4444; }
+  .ai-glow.angry { background: radial-gradient(circle, rgba(239,68,68,0.55), transparent 70%); }
+  .face.emotion-angry .eyebrow { background: #f87171; }
+  .face.emotion-angry .eyebrow.left { transform: rotate(20deg); }
+  .face.emotion-angry .eyebrow.right { transform: rotate(-20deg); }
 
-/* =========================================================
-   KHUNG THÔNG BÁO VUÔNG LỚN BÊN PHẢI
-   ========================================================= */
-#ncbOfficialBanner{
-  position:fixed;
-  top:84px;
-  right:16px;
-  width:min(300px,calc(100vw - 32px));
-  z-index:9998;
-  background:linear-gradient(135deg,#0f1b2d,#13233c);
-  border:2px solid #3b82f6;
-  border-radius:16px;
-  padding:16px;
-  box-shadow:0 10px 34px #000a, 0 0 0 3px #0d1729;
-  color:#e2e8f0;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  animation:noticeIn .4s ease;
-  transform-origin:top right;
-}
-#ncbOfficialBanner.hidden{display:none}
-#ncbOfficialBanner .banner-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
-#ncbOfficialBanner .banner-title{
-  font-size:13px;font-weight:bold;color:#60a5fa;letter-spacing:.4px;
-  text-transform:uppercase;
-}
-#ncbBannerClose{
-  width:52px;height:30px;border-radius:8px;
-  background:#ffffff14;color:#e2e8f0;
-  font-weight:bold;font-size:11px;line-height:1;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-  transition:background .15s ease;
-  text-transform:uppercase;
-  letter-spacing:.3px;
-}
-#ncbBannerClose:hover{background:#ef444466}
-#ncbOfficialBanner .banner-body{
-  font-size:14px;line-height:1.55;color:#cbd5e1;
-}
-#ncbOfficialBanner .banner-body b{color:#93c5fd}
-#ncbOfficialBanner .banner-foot{
-  font-size:11px;color:#64748b;border-top:1px solid #1e2a42;padding-top:8px;
-  letter-spacing:.2px;
-}
+  /* YÊU */
+  .face.emotion-love { box-shadow: 0 0 65px rgba(236,72,153,0.85), inset 0 0 40px rgba(236,72,153,0.35), inset 0 -10px 30px rgba(0,0,0,0.6); border-color: #ec4899; }
+  .face.emotion-love .eye {
+    background: radial-gradient(circle at 40% 35%, #fce7f3, #ec4899 40%, #831843);
+    box-shadow: 0 0 22px #ec4899, 0 0 45px #f472b6;
+    animation: blink 4s infinite, heartbeat 1.5s infinite;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .face.emotion-love .eye::after { background: rgba(255,255,255,1); box-shadow: 0 0 8px #fff; }
+  .face.emotion-love .mouth { width: 60px; height: 22px; border-radius: 0 0 50px 50px; background: #f472b6; box-shadow: 0 0 15px #ec4899; }
+  .ai-glow.love { background: radial-gradient(circle, rgba(236,72,153,0.55), transparent 70%); }
+  .face.emotion-love .eyebrow { background: #f472b6; }
 
-/* =========================================================
-   SETTINGS PANEL
-   ========================================================= */
-#ncbSettingsPanel{
-  position:fixed;top:0;right:0;bottom:0;
-  width:min(320px,88vw);
-  background:rgba(5,10,20,0.78);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-left:1px solid rgba(96,165,250,0.25);
-  box-shadow:-8px 0 30px rgba(0,0,0,0.6);
-  z-index:10000;
-  display:flex;flex-direction:column;
-  transform:translateX(100%);
-  transition:transform .28s ease;
-  color:#e2e8f0;
-}
-#ncbSettingsPanel.open{transform:translateX(0)}
+  /* SUY NGHĨ (khi chờ API) */
+  .face.thinking .eye { animation: thinkingEye 1.5s infinite; }
+  @keyframes thinkingEye {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
 
-.settingsHeader{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 18px;
-  border-bottom:1px solid rgba(96,165,250,0.2);
-  flex-shrink:0;
-}
-.settingsHeader b{font-size:16px;color:#93c5fd;letter-spacing:.3px}
-#ncbSettingsClose{
-  width:56px;height:34px;border-radius:9px;
-  background:rgba(255,255,255,0.08);
-  color:#e2e8f0;font-weight:bold;font-size:12px;line-height:1;
-  display:flex;align-items:center;justify-content:center;
-  transition:background .15s ease;
-  text-transform:uppercase;
-  letter-spacing:.3px;
-}
-#ncbSettingsClose:hover{background:rgba(239,68,68,0.35)}
+  /* Sóng âm thanh */
+  .sound-waves {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px; height: 220px;
+    pointer-events: none;
+  }
+  .wave {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(139,92,246,0.6);
+    border-radius: 50%;
+    opacity: 0;
+    transition: border-color 0.5s;
+  }
+  .speaking-waves .wave { animation: ripple 1.5s infinite; }
+  .wave:nth-child(2) { animation-delay: 0.4s; }
+  .wave:nth-child(3) { animation-delay: 0.8s; }
+  @keyframes ripple {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2); opacity: 0; }
+  }
 
-.settingsBody{padding:20px 18px;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
+  /* Bong bóng AI trả lời */
+  .bubble {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    background: linear-gradient(135deg, #4c1d95, #6d28d9);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 18px;
+    font-size: 14.5px;
+    max-width: 320px;
+    min-width: 140px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(139,92,246,0.5);
+    border: 1px solid rgba(167,139,250,0.5);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 5;
+    line-height: 1.45;
+    max-height: 140px;
+    overflow-y: auto;
+  }
+  .bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #6d28d9;
+  }
+  .bubble.show { transform: translateX(-50%) scale(1); opacity: 1; }
 
-.settingRow{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.settingRow .settingLabel{font-size:14px;color:#cbd5e1}
-.settingRow .settingLabel small{display:block;color:#64748b;font-size:11px;margin-top:3px}
+  /* Hộp hiển thị câu người dùng nói */
+  .user-transcript {
+    margin-top: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 20px;
+    background: rgba(37, 99, 235, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 14px;
+    color: #bfdbfe;
+    font-size: 15px;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(-8px);
+    z-index: 3;
+  }
+  .user-transcript.show { opacity: 1; transform: translateY(0); }
 
-.ncbSwitch{position:relative;display:inline-block;width:52px;height:28px;flex-shrink:0}
-.ncbSwitch input{opacity:0;width:0;height:0}
-.ncbSwitch .slider{
-  position:absolute;inset:0;cursor:pointer;
-  background:#475569;border-radius:28px;
-  transition:background .25s ease;
-}
-.ncbSwitch .slider::before{
-  content:"";position:absolute;width:22px;height:22px;border-radius:50%;
-  left:3px;top:3px;background:#e2e8f0;
-  transition:transform .25s ease, background .25s ease;
-}
-.ncbSwitch input:checked + .slider{background:#22c55e}
-.ncbSwitch input:checked + .slider::before{transform:translateX(24px);background:#fff}
-.ncbSwitch:hover .slider{filter:brightness(1.1)}
+  .user-transcript .label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: rgba(96, 165, 250, 0.2);
+    border-radius: 50%;
+    color: #93c5fd;
+  }
+  .user-transcript .text { flex: 1; line-height: 1.4; }
 
-.volumeWrap{display:flex;flex-direction:column;gap:8px}
-.volumeHead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#94a3b8}
-.volumeHead b{color:#60a5fa;font-family:monospace;font-size:13px}
+  .status {
+    margin-top: 16px;
+    color: #a78bfa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(139,92,246,0.8);
+    min-height: 18px;
+    transition: color 0.3s;
+    z-index: 3;
+    font-weight: 600;
+  }
+  .status.active { color: #f0abfc; }
 
-input[type="range"].ncbRange{
-  -webkit-appearance:none;appearance:none;
-  width:100%;height:6px;border-radius:6px;
-  background:linear-gradient(90deg,#2563eb var(--vol,80%),#1e293b var(--vol,80%));
-  outline:none;padding:0;border:0;cursor:pointer;
-}
-input[type="range"].ncbRange::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;
-  width:18px;height:18px;border-radius:50%;
-  background:#60a5fa;border:2px solid #0d1729;
-  box-shadow:0 0 0 2px #2563eb66;cursor:pointer;
-}
-input[type="range"].ncbRange::-moz-range-thumb{
-  width:16px;height:16px;border-radius:50%;
-  background:#60a5fa;border:2px solid #0d1729;
-  box-shadow:0 0 0 2px #2563eb66;cursor:pointer;
-}
-input[type="range"].ncbRange::-moz-range-track{height:6px;border-radius:6px;background:#1e293b}
+  /* Nút mic chính */
+  .mic-btn {
+    margin-top: 26px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(145deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 0 25px rgba(139,92,246,0.7),
+      0 10px 25px rgba(0,0,0,0.5),
+      inset 0 -3px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 3;
+  }
+  .mic-btn svg {
+    width: 40px;
+    height: 40px;
+    stroke-width: 2;
+    transition: transform 0.3s;
+  }
+  .mic-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(139,92,246,1), 0 12px 30px rgba(0,0,0,0.6);
+  }
+  .mic-btn:hover svg { transform: scale(1.1); }
+  .mic-btn:active { transform: scale(0.95); }
+  .mic-btn:disabled { opacity: 0.5; cursor: wait; }
 
-#ncbSettingsHint{
-  margin-top:auto;padding:12px 14px;
-  font-size:11px;color:#64748b;line-height:1.5;
-  border-top:1px solid rgba(96,165,250,0.15);
-  text-align:center;
-}
-#turnstile-container{margin-bottom:4px}
-.turnstile-note{font-size:12px;color:#f59e0b;margin-top:6px}
+  .mic-btn.listening {
+    background: linear-gradient(145deg, #ec4899, #db2777);
+    animation: listenPulse 1.2s infinite;
+  }
+  @keyframes listenPulse {
+    0%, 100% { box-shadow: 0 0 25px rgba(236,72,153,0.7), 0 10px 25px rgba(0,0,0,0.5); }
+    50% { box-shadow: 0 0 55px rgba(236,72,153,1), 0 0 100px rgba(236,72,153,0.5), 0 10px 25px rgba(0,0,0,0.5); }
+  }
+  .mic-btn.listening svg { animation: vibrate 0.3s infinite; }
+  @keyframes vibrate {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
 
-/* =========================================================
-   MODAL LỊCH SỬ BÁO CÁO
-   ========================================================= */
-#ncbHistoryModal{
-  position:fixed;inset:0;z-index:15000;
-  background:rgba(0,0,0,0.72);
-  display:none;align-items:center;justify-content:center;
-  padding:16px;
-  animation:fadeIn .2s ease;
-}
-#ncbHistoryModal.open{display:flex}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .mic-ring {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(236,72,153,0.6);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mic-btn.listening .mic-ring { animation: micRipple 1.5s infinite; }
+  @keyframes micRipple {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
 
-.ncbHistoryBox{
-  background:#0d1729;border:1px solid #334968;border-radius:16px;
-  width:min(520px,100%);max-height:85vh;
-  display:flex;flex-direction:column;
-  box-shadow:0 20px 60px #000b;
-  animation:modalIn .25s ease;
-  overflow:hidden;
-}
-@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  /* Nút tắt tiếng */
+  .mute-btn {
+    position: fixed;
+    top: 20px; right: 20px;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(167,139,250,0.5);
+    background: rgba(30,20,60,0.7);
+    color: #a78bfa;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mute-btn svg { width: 22px; height: 22px; }
+  .mute-btn:hover { transform: scale(1.1); color: #f0abfc; }
+  .mute-btn.muted { color: #64748b; opacity: 0.6; }
 
-.ncbHistoryHeader{
-  padding:14px 18px;
-  background:linear-gradient(120deg,#2563eb,#5935bd);
-  display:flex;align-items:center;justify-content:space-between;
-  flex-shrink:0;
-}
-.ncbHistoryHeader b{font-size:15px;color:#fff}
-#ncbHistoryClose{
-  width:56px;height:34px;border-radius:9px;background:#ffffff22;color:#fff;
-  font-weight:bold;font-size:12px;line-height:1;
-  display:flex;align-items:center;justify-content:center;
-  text-transform:uppercase;
-  letter-spacing:.3px;
-}
-#ncbHistoryClose:hover{background:#ef444466}
+  /* Tên AI & Admin */
+  .name-badge {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 18px;
+    background: rgba(30,20,60,0.7);
+    border: 1px solid rgba(167,139,250,0.5);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .name-badge .ai-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f0abfc;
+    text-shadow: 0 0 12px rgba(236,72,153,0.6);
+    letter-spacing: 0.5px;
+  }
+  .name-badge .admin-name {
+    font-size: 11px;
+    color: #a78bfa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
 
-#ncbHistoryList{
-  flex:1;overflow-y:auto;padding:14px;
-  display:flex;flex-direction:column;gap:10px;
-}
-#ncbHistoryList::-webkit-scrollbar{width:6px}
-#ncbHistoryList::-webkit-scrollbar-thumb{background:#2563eb;border-radius:3px}
-
-.ncbHistoryEmpty{
-  text-align:center;padding:50px 20px;color:#64748b;font-size:14px;line-height:1.7;
-}
-.ncbHistoryEmpty b{display:block;color:#94a3b8;font-size:15px;margin-bottom:6px}
-
-.ncbHistoryItem{
-  background:#111c30;border:1px solid #1e2a42;border-radius:12px;
-  padding:12px 14px;
-  cursor:pointer;
-  transition:all .15s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-.ncbHistoryItem:hover{background:#16263f;border-color:#3b82f6;transform:translateX(2px)}
-.ncbHistoryItem:active{transform:translateX(0)}
-
-.ncbHistoryItem .hi-top{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;
-}
-.ncbHistoryItem .hi-id{
-  font-family:monospace;font-size:12px;font-weight:bold;color:#60a5fa;
-  letter-spacing:.5px;
-}
-.ncbHistoryItem .hi-status{
-  font-size:10px;font-weight:bold;padding:2px 8px;border-radius:10px;
-  background:#22c55e22;color:#4ade80;border:1px solid #22c55e55;
-  text-transform:uppercase;letter-spacing:.4px;
-}
-.ncbHistoryItem .hi-title{
-  font-size:14px;color:#e2e8f0;margin-bottom:4px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.ncbHistoryItem .hi-meta{
-  font-size:11px;color:#64748b;
-  display:flex;gap:10px;flex-wrap:wrap;
-}
-.ncbHistoryItem .hi-type{
-  color:#a78bfa;
-}
-
-/* =========================================================
-   MODAL CHI TIẾT BÁO CÁO
-   ========================================================= */
-#ncbDetailModal{
-  position:fixed;inset:0;z-index:16000;
-  background:rgba(0,0,0,0.78);
-  display:none;align-items:center;justify-content:center;
-  padding:16px;
-  animation:fadeIn .2s ease;
-}
-#ncbDetailModal.open{display:flex}
-
-.ncbDetailBox{
-  background:#0d1729;border:1px solid #334968;border-radius:16px;
-  width:min(480px,100%);max-height:85vh;
-  display:flex;flex-direction:column;
-  box-shadow:0 20px 60px #000b;
-  animation:modalIn .25s ease;
-  overflow:hidden;
-}
-.ncbDetailHeader{
-  padding:14px 18px;
-  background:linear-gradient(120deg,#16a34a,#22c55e);
-  display:flex;align-items:center;justify-content:space-between;
-  flex-shrink:0;
-}
-.ncbDetailHeader b{font-size:14px;color:#fff;letter-spacing:.3px}
-#ncbDetailClose{
-  width:56px;height:34px;border-radius:9px;background:#ffffff22;color:#fff;
-  font-weight:bold;font-size:12px;line-height:1;
-  display:flex;align-items:center;justify-content:center;
-  text-transform:uppercase;
-  letter-spacing:.3px;
-}
-#ncbDetailClose:hover{background:#ef444466}
-
-#ncbDetailBody{
-  flex:1;overflow-y:auto;padding:18px;
-  display:flex;flex-direction:column;gap:14px;
-}
-#ncbDetailBody::-webkit-scrollbar{width:6px}
-#ncbDetailBody::-webkit-scrollbar-thumb{background:#22c55e;border-radius:3px}
-
-.ncbDetailField{
-  display:flex;flex-direction:column;gap:4px;
-  padding-bottom:12px;
-  border-bottom:1px solid #1e2a42;
-}
-.ncbDetailField:last-child{border-bottom:0;padding-bottom:0}
-.ncbDetailField label{
-  margin:0;
-  font-size:11px;
-  color:#64748b;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  font-weight:bold;
-}
-.ncbDetailField .value{
-  font-size:14px;
-  color:#e2e8f0;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-.ncbDetailField .value.mono{
-  font-family:monospace;
-  font-size:13px;
-  color:#60a5fa;
-}
-.ncbDetailField .value.desc{
-  background:#0b1424;
-  border:1px solid #1e2a42;
-  border-radius:8px;
-  padding:10px 12px;
-  max-height:200px;
-  overflow-y:auto;
-}
-
-/* =========================================================
-   MODAL XÁC MINH CON NGƯỜI (định kỳ sau khi vào web)
-   ========================================================= */
-#ncbBotVerifyModal{
-  position:fixed;inset:0;z-index:18000;
-  background:rgba(0,0,0,0.88);
-  display:none;align-items:center;justify-content:center;
-  padding:20px;
-  animation:fadeIn .25s ease;
-}
-#ncbBotVerifyModal.open{display:flex}
-
-.bot-verify-box{
-  background:#000;
-  border:2px solid #3b82f6;
-  border-radius:18px;
-  width:min(360px,100%);
-  padding:26px 22px 22px;
-  display:flex;flex-direction:column;align-items:center;
-  gap:14px;
-  box-shadow:0 0 0 4px #0d1729, 0 20px 60px #000d, 0 0 40px #2563eb44;
-  animation:modalIn .3s ease;
-}
-.bot-verify-icon{
-  width:72px;height:72px;border-radius:16px;
-  background:linear-gradient(135deg,#1e3a8a,#2563eb);
-  display:flex;align-items:center;justify-content:center;
-  color:#fff;
-  box-shadow:0 0 20px #2563eb66;
-}
-.bot-verify-title{
-  font-size:14px;font-weight:bold;color:#60a5fa;
-  letter-spacing:.5px;text-transform:uppercase;
-  text-align:center;line-height:1.4;
-}
-.bot-verify-desc{
-  font-size:13px;color:#94a3b8;line-height:1.55;
-  text-align:center;
-}
-#ncbBotTurnstile{
-  display:flex;justify-content:center;
-  min-height:65px;width:100%;
-}
-.bot-verify-status{
-  font-size:12px;color:#60a5fa;
-  min-height:16px;text-align:center;
-}
-.bot-verify-status.error{color:#f87171}
-.bot-verify-btn{
-  width:100%;padding:13px;
-  border-radius:11px;border:0;
-  background:linear-gradient(135deg,#16a34a,#22c55e);
-  color:#fff;font-weight:bold;font-size:14px;
-  letter-spacing:.5px;cursor:pointer;
-  transition:opacity .2s,transform .1s;
-  box-shadow:0 4px 16px #22c55e55;
-}
-.bot-verify-btn:disabled{
-  background:#334155;color:#64748b;
-  cursor:not-allowed;box-shadow:none;
-}
-.bot-verify-btn:not(:disabled):active{transform:scale(.97)}
-
-/* =========================================================
-   NÚT CPU AI (GIỮA DƯỚI MÀN HÌNH) — 52px
-   ========================================================= */
-#ncbChatBtn{
-  position:fixed;
-  bottom:16px;
-  left:50%;
-  transform:translateX(-50%);
-  width:52px;height:52px;
-  border-radius:50%;
-  border:2px solid #60a5fa;
-  background:linear-gradient(135deg,#1e3a8a,#2563eb);
-  color:#e0e7ff;
-  display:none;
-  align-items:center;justify-content:center;
-  z-index:9997;cursor:pointer;
-  box-shadow:0 4px 18px #2563eb77, 0 0 0 3px #0d1729;
-  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
-  -webkit-tap-highlight-color:transparent;
-  animation:chatBtnFloat 3s ease-in-out infinite;
-}
-#ncbChatBtn.show{display:flex}
-#ncbChatBtn:hover{transform:translateX(-50%) translateY(-3px);box-shadow:0 8px 24px #2563ebaa, 0 0 0 3px #0d1729}
-#ncbChatBtn:active{transform:translateX(-50%) scale(.94)}
-#ncbChatBtn svg{width:24px;height:24px;display:block}
-@keyframes chatBtnFloat{
-  0%,100%{box-shadow:0 4px 18px #2563eb77, 0 0 0 3px #0d1729}
-  50%{box-shadow:0 4px 24px #3b82f6cc, 0 0 0 3px #0d1729}
-}
-
-/* =========================================================
-   KHUNG CHAT AI
-   ========================================================= */
-#ncbChatModal{
-  position:fixed;inset:0;z-index:19000;
-  background:rgba(0,0,0,0.72);
-  display:none;align-items:flex-end;justify-content:center;
-  padding:12px;
-  animation:fadeIn .2s ease;
-}
-#ncbChatModal.open{display:flex}
-
-.ncbChatBox{
-  background:#0d1729;
-  border:2px solid #3b82f6;
-  border-radius:18px;
-  width:min(520px,100%);
-  height:min(640px,85vh);
-  display:flex;flex-direction:column;
-  box-shadow:0 20px 60px #000b, 0 0 40px #2563eb55;
-  animation:modalIn .25s ease;
-  overflow:hidden;
-}
-.ncbChatHeader{
-  padding:14px 18px;
-  background:linear-gradient(120deg,#1e3a8a,#2563eb);
-  display:flex;align-items:center;justify-content:space-between;
-  flex-shrink:0;
-}
-.ncbChatHeader .chat-head-left{
-  display:flex;align-items:center;gap:10px;
-}
-.ncbChatHeader .chat-avatar{
-  width:38px;height:38px;border-radius:50%;
-  background:#00000033;
-  display:flex;align-items:center;justify-content:center;
-  color:#e0e7ff;
-  border:1px solid #ffffff33;
-}
-.ncbChatHeader .chat-avatar svg{width:22px;height:22px}
-.ncbChatHeader .chat-title-wrap{display:flex;flex-direction:column}
-.ncbChatHeader .chat-title{font-size:14px;font-weight:bold;color:#fff;letter-spacing:.3px}
-.ncbChatHeader .chat-subtitle{font-size:11px;color:#bfdbfe;margin-top:1px}
-#ncbChatClose{
-  width:52px;height:34px;border-radius:9px;background:#ffffff22;color:#fff;
-  font-weight:bold;font-size:12px;line-height:1;
-  display:flex;align-items:center;justify-content:center;
-  text-transform:uppercase;
-  letter-spacing:.3px;
-}
-#ncbChatClose:hover{background:#ef444466}
-
-#ncbChatMessages{
-  flex:1;overflow-y:auto;padding:16px;
-  display:flex;flex-direction:column;gap:12px;
-  background:#070f1c;
-}
-#ncbChatMessages::-webkit-scrollbar{width:6px}
-#ncbChatMessages::-webkit-scrollbar-thumb{background:#2563eb;border-radius:3px}
-
-.chat-msg{
-  max-width:82%;
-  padding:10px 14px;
-  border-radius:14px;
-  font-size:14px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-  animation:msgIn .25s ease;
-}
-@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-
-.chat-msg.bot{
-  align-self:flex-start;
-  background:#111c30;
-  color:#e2e8f0;
-  border:1px solid #1e2a42;
-  border-bottom-left-radius:4px;
-}
-.chat-msg.user{
-  align-self:flex-end;
-  background:linear-gradient(135deg,#2563eb,#1d4ed8);
-  color:#fff;
-  border-bottom-right-radius:4px;
-}
-.chat-msg.typing{
-  align-self:flex-start;
-  background:#111c30;
-  border:1px solid #1e2a42;
-  color:#94a3b8;
-  font-style:italic;
-  font-size:13px;
-}
-.chat-msg.error{
-  align-self:flex-start;
-  background:#2a1416;
-  border:1px solid #ef4444;
-  color:#fca5a5;
-  font-size:13px;
-}
-
-.chat-input-row{
-  display:flex;gap:8px;
-  padding:12px;
-  background:#0d1729;
-  border-top:1px solid #1e2a42;
-  flex-shrink:0;
-}
-#ncbChatInput{
-  flex:1;
-  padding:12px 14px;
-  border-radius:12px;
-  border:1px solid #34445d;
-  background:#0b1424;
-  color:#fff;
-  font-size:14px;
-  outline:none;
-  resize:none;
-  max-height:90px;
-  min-height:44px;
-  font-family:inherit;
-}
-#ncbChatInput:focus{border-color:#3b82f6}
-#ncbChatSend{
-  width:52px;height:44px;border-radius:12px;
-  background:linear-gradient(135deg,#2563eb,#1d4ed8);
-  color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-  transition:transform .12s ease, opacity .2s;
-}
-#ncbChatSend:hover{transform:translateY(-1px)}
-#ncbChatSend:active{transform:scale(.95)}
-#ncbChatSend:disabled{opacity:.45;cursor:not-allowed}
-#ncbChatSend svg{width:20px;height:20px}
-
-.chat-hint{
-  padding:0 14px 8px;
-  font-size:11px;
-  color:#64748b;
-  text-align:center;
-  background:#0d1729;
-}
+  @media (max-width: 420px) {
+    .face { width: 180px; height: 180px; }
+    .eyes { top: 55px; gap: 38px; }
+    .eye { width: 34px; height: 42px; }
+    .eye::after { width: 10px; height: 10px; top: 9px; left: 9px; }
+    .eyebrow { width: 28px; }
+    .eyebrow.left { top: 34px; left: 38px; }
+    .eyebrow.right { top: 34px; right: 38px; }
+    .mouth { bottom: 40px; width: 46px; }
+    .mic-btn { width: 76px; height: 76px; }
+    .mic-btn svg { width: 34px; height: 34px; }
+    .bubble { top: -110px; font-size: 13.5px; }
+    .name-badge { padding: 8px 14px; }
+    .name-badge .ai-name { font-size: 13px; }
+    .name-badge .admin-name { font-size: 10px; }
+  }
 </style>
 </head>
 <body>
+  <div class="stars"></div>
 
-<!-- ================= GATE: KHUNG XÁC MINH ================= -->
-<div id="ncbGate">
-  <div class="gate-verify-box">
-    <div class="gate-verify-logo">
-      <img src="https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png"
-           alt="NCB AI SUPPORT" draggable="false" oncontextmenu="return false;">
-    </div>
-    <div class="gate-verify-title">XÁC MINH BẠN CÓ PHẢI LÀ CON NGƯỜI HAY KHÔNG?</div>
-    <div class="gate-verify-desc">Vui lòng xác nhận bạn không phải là robot để vào website NCB AI SUPPORT.</div>
-    <div id="ncbGateTurnstile"></div>
-    <div id="ncbGateStatus">Đang tải…</div>
-    <div class="gate-site-id">Site ID: <span id="gateSiteIdText">…</span></div>
-  </div>
-</div>
-
-<div id="ncbMain">
-<div class="container">
-
-  <div class="header">
-    <div class="logo">
-      <img src="https://i.ibb.co/jPJvrJxJ/file-000000008ba48211bd900fefe8143556.png"
-           alt="NCB AI SUPPORT" draggable="false"
-           oncontextmenu="return false;"
-           ondragstart="return false;">
-    </div>
-    <div><b>NCB AI SUPPORT</b><br><small>TRUNG TÂM HỖ TRỢ</small></div>
+  <!-- Badge tên -->
+  <div class="name-badge">
+    <div class="ai-name">BẰNG AI</div>
+    <div class="admin-name">Admin: X qdz</div>
   </div>
 
-  <h1>Xin chào!</h1>
-  <p class="desc">Chào mừng đến với trung tâm hỗ trợ NCB AI SUPPORT. Hãy gửi yêu cầu hoặc báo cáo lỗi để chúng tôi tiếp nhận.</p>
+  <!-- Nút tắt tiếng -->
+  <button class="mute-btn" id="muteBtn" title="Bật/tắt giọng nói">
+    <svg id="muteIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
 
-  <div class="cards">
-    <button class="card" type="button" id="cardNewReport">
-      <b>Báo cáo lỗi</b>
-      <small>Gửi yêu cầu trợ giúp</small>
-    </button>
-    <button class="card" type="button" id="cardHistory">
-      <b>Lịch sử báo cáo lỗi</b>
-      <small>Xem báo cáo đã gửi</small>
-    </button>
-  </div>
+  <div class="ai-container">
+    <div class="ai-glow" id="aiGlow"></div>
 
-  <div class="panel" id="reportPanel">
-    <h3>GỬI BÁO CÁO</h3>
+    <div class="bubble" id="bubble">Xin chào! Tôi là Bằng. Nhấn micro để nói chuyện</div>
 
-    <div id="reportQuotaBadge">
-      <span>Lượt gửi còn lại hôm nay</span>
-      <b id="reportQuotaText">4/4</b>
-    </div>
-
-    <form id="reportForm" novalidate>
-      <label>Loại yêu cầu <span class="required-star">*</span></label>
-      <select name="loai_yeu_cau" required>
-        <option value="Báo cáo lỗi AI">Báo cáo lỗi AI</option>
-        <option value="Yêu cầu hỗ trợ">Yêu cầu hỗ trợ</option>
-        <option value="Góp ý tính năng">Góp ý tính năng</option>
-        <option value="Báo cáo bảo mật">Báo cáo bảo mật</option>
-      </select>
-
-      <label>Tên người gửi <span class="required-star">*</span></label>
-      <input name="ten" placeholder="Nhập tên của bạn" required>
-
-      <label>Email liên hệ (bắt buộc) <span class="required-star">*</span></label>
-      <input name="email_lien_he" type="email" placeholder="example@gmail.com" id="emailField" required>
-
-      <label>Phiên bản NCB AI <span class="required-star">*</span></label>
-      <input name="phien_ban" value="1.5.1" required>
-
-      <label>Tiêu đề lỗi <span class="required-star">*</span></label>
-      <input name="tieu_de" placeholder="Ví dụ: AI không phản hồi" required>
-
-      <label>Mô tả chi tiết <span class="required-star">*</span></label>
-      <textarea name="mo_ta" placeholder="Mô tả vấn đề bạn gặp phải..." required></textarea>
-
-      <label>Xác minh bảo mật <span class="required-star">*</span></label>
-      <div id="turnstile-container"></div>
-      <div class="turnstile-note">Nút GỬI chỉ bật sau khi xác minh thành công.</div>
-
-      <button class="sendButton" id="sendBtn" type="submit" disabled>GỬI BÁO CÁO</button>
-    </form>
-  </div>
-
-  <a class="accessButton"
-     id="accessLink"
-     href="https://ncb-ai.vercel.app/"
-     target="_blank"
-     rel="noopener"
-     oncontextmenu="return false;"
-     ondragstart="return false;">
-    TRUY CẬP NCB AI
-  </a>
-
-  <div class="footer">
-    NCB AI SUPPORT © 2026<br>
-    Admin: Nguyễn Công Bằng — Hệ thống hỗ trợ người dùng NCB AI
-    <div class="site-id">Site ID: <span id="mainSiteIdText">…</span></div>
-  </div>
-
-</div>
-</div>
-
-<div id="ncbNotifications"></div>
-
-<div id="ncbOfficialBanner">
-  <div class="banner-head">
-    <div class="banner-title">Thông báo chính thức</div>
-    <button id="ncbBannerClose" title="Đóng thông báo" aria-label="Đóng thông báo">Đóng</button>
-  </div>
-  <div class="banner-body">
-    Đây là <b>website chính thức của NCB AI SUPPORT</b> — chuyên <b>hỗ trợ báo lỗi</b> cho người dùng NCB AI.
-  </div>
-  <div class="banner-foot">
-    NCB AI SUPPORT · Trung tâm hỗ trợ chính thức
-  </div>
-</div>
-
-<div id="ncbHistoryModal">
-  <div class="ncbHistoryBox">
-    <div class="ncbHistoryHeader">
-      <b>LỊCH SỬ BÁO CÁO LỖI</b>
-      <button id="ncbHistoryClose" title="Đóng">Đóng</button>
-    </div>
-    <div id="ncbHistoryList"></div>
-  </div>
-</div>
-
-<div id="ncbDetailModal">
-  <div class="ncbDetailBox">
-    <div class="ncbDetailHeader">
-      <b>CHI TIẾT BÁO CÁO</b>
-      <button id="ncbDetailClose" title="Đóng">Đóng</button>
-    </div>
-    <div id="ncbDetailBody"></div>
-  </div>
-</div>
-
-<button id="ncbSettingsBtn" title="Cài đặt" aria-label="Cài đặt">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
-    <circle cx="12" cy="12" r="3"/>
-  </svg>
-</button>
-
-<div id="ncbSettingsPanel">
-  <div class="settingsHeader">
-    <b>CÀI ĐẶT</b>
-    <button id="ncbSettingsClose" title="Đóng">Đóng</button>
-  </div>
-  <div class="settingsBody">
-    <div class="settingRow">
-      <div class="settingLabel">
-        Nhạc nền
-        <small>Bật/tắt nhạc phát nền</small>
+    <div class="face" id="face">
+      <div class="eyebrow left"  id="browL"></div>
+      <div class="eyebrow right" id="browR"></div>
+      <div class="eyes">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
       </div>
-      <label class="ncbSwitch">
-        <input type="checkbox" id="ncbMusicToggle" checked>
-        <span class="slider"></span>
-      </label>
-    </div>
-
-    <div class="volumeWrap">
-      <div class="volumeHead">
-        <span>Âm lượng</span>
-        <b id="ncbVolumeValue">80%</b>
+      <div class="mouth" id="mouth"></div>
+      <div class="sound-waves" id="waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
       </div>
-      <input type="range" class="ncbRange" id="ncbVolumeSlider" min="0" max="100" value="80">
     </div>
-  </div>
-  <div id="ncbSettingsHint">
-    Nhạc nền được phát từ nguồn bên ngoài.<br>
-    Một số trình duyệt cần người dùng tương tác trước khi phát.
-  </div>
-</div>
 
-<div id="ncbBotVerifyModal">
-  <div class="bot-verify-box">
-    <div class="bot-verify-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 8V4H8"/>
-        <rect width="16" height="12" x="4" y="8" rx="2"/>
-        <path d="M2 14h2"/>
-        <path d="M20 14h2"/>
-        <path d="M15 13v2"/>
-        <path d="M9 13v2"/>
-      </svg>
-    </div>
-    <div class="bot-verify-title">XÁC MINH BẠN CÓ PHẢI LÀ CON NGƯỜI HAY KHÔNG?</div>
-    <div class="bot-verify-desc">Vui lòng xác nhận bạn không phải là robot để tiếp tục sử dụng.</div>
-    <div id="ncbBotTurnstile"></div>
-    <div id="ncbBotStatus" class="bot-verify-status">Đang tải xác minh…</div>
-    <button id="ncbBotConfirm" class="bot-verify-btn" disabled>XÁC NHẬN</button>
-  </div>
-</div>
-
-<button id="ncbChatBtn" title="Chat với AI" aria-label="Chat với AI">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu-ai preview-icon">
-    <path d="M12 20v2"/>
-    <path d="M12 2v2"/>
-    <path d="M16 9v6"/>
-    <path d="M17 20v2"/>
-    <path d="M17 2v2"/>
-    <path d="M2 12h2"/>
-    <path d="M2 17h2"/>
-    <path d="M2 7h2"/>
-    <path d="M20 12h2"/>
-    <path d="M20 17h2"/>
-    <path d="M20 7h2"/>
-    <path d="M7 20v2"/>
-    <path d="M7 2v2"/>
-    <path d="M8 13h4"/>
-    <path d="M8 15v-4a2 2 0 014 0v4"/>
-    <rect x="4" y="4" width="16" height="16" rx="2"/>
-  </svg>
-</button>
-
-<div id="ncbChatModal">
-  <div class="ncbChatBox">
-    <div class="ncbChatHeader">
-      <div class="chat-head-left">
-        <div class="chat-avatar">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20v2"/><path d="M12 2v2"/><path d="M16 9v6"/><path d="M17 20v2"/><path d="M17 2v2"/>
-            <path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/>
-            <path d="M7 20v2"/><path d="M7 2v2"/><path d="M8 13h4"/><path d="M8 15v-4a2 2 0 014 0v4"/><rect x="4" y="4" width="16" height="16" rx="2"/>
-          </svg>
-        </div>
-        <div class="chat-title-wrap">
-          <div class="chat-title">NCB AI</div>
-          <div class="chat-subtitle">Người bạn đồng hành</div>
-        </div>
-      </div>
-      <button id="ncbChatClose" title="Đóng">Đóng</button>
-    </div>
-    <div id="ncbChatMessages"></div>
-    <div class="chat-input-row">
-      <textarea id="ncbChatInput" rows="1" placeholder="Nhập tin nhắn..."></textarea>
-      <button id="ncbChatSend" title="Gửi" aria-label="Gửi">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+    <div class="user-transcript" id="userTranscript">
+      <span class="label">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19v3"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <rect x="9" y="2" width="6" height="13" rx="3"></rect>
         </svg>
-      </button>
+      </span>
+      <span class="text" id="userText">Bạn vừa nói...</span>
     </div>
-    <div class="chat-hint">AI là bạn trò chuyện — không hỗ trợ code.</div>
+
+    <div class="status" id="status">Sẵn sàng</div>
+
+    <button class="mic-btn" id="micBtn" title="Nhấn để nói">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19v3"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+        <rect x="9" y="2" width="6" height="13" rx="3"></rect>
+      </svg>
+      <span class="mic-ring"></span>
+    </button>
   </div>
-</div>
-
-<audio id="ncbBgMusic" src="https://files.catbox.moe/jv9cvp.mp3" preload="auto"></audio>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 
 <script>
-/* =========================================================
-   CẤU HÌNH
-   ========================================================= */
-const VERIFY_SITE_ID = "01a1f8e7-51f7-75f2-98a2-962124bf5dc5";
+  /* ===================================================
+     ⚙️ CẤU HÌNH
+     =================================================== */
+  const GROQ_API_KEY = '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';
+  const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+  const GROQ_MODEL   = 'llama-3.3-70b-versatile';
 
-const DISPLAY_SITE_IDS = [
-  "01a1f8e7-51f7-75f2-98a2-962124bf5dc5",
-  "01a1f8e7-46e6-77ef-9d93-379ac75014ca"
-];
+  const SYSTEM_PROMPT = `Bạn là AI trợ lý ảo tên là "Bằng", thân thiện, dễ thương, vui vẻ.
+Admin của bạn là "X qdz".
+Bạn trò chuyện bằng tiếng Việt tự nhiên, ấm áp.
+QUY TẮC:
+- Trả lời NGẮN GỌN (1-3 câu, tối đa 60 từ) vì câu trả lời sẽ được đọc thành tiếng.
+- KHÔNG dùng markdown, KHÔNG ký tự đặc biệt như *, #, -, bullet.
+- KHÔNG dùng emoji trong câu trả lời.
+- Nói tự nhiên như đang trò chuyện.
+- Nếu được hỏi về admin, hãy nói admin là "X qdz", người đã tạo ra bạn.
+- Nếu không biết thì nói thật là không biết một cách dễ thương.
+QUAN TRỌNG: Ở CUỐI mỗi câu trả lời, hãy thêm thẻ cảm xúc theo đúng định dạng:
+[emotion:happy] hoặc [emotion:sad] hoặc [emotion:surprised] hoặc [emotion:angry] hoặc [emotion:love] hoặc [emotion:neutral]
+Chọn cảm xúc phù hợp với nội dung bạn vừa nói.`;
 
-const IDLE_RESET_MS = 5 * 60 * 1000;
-const LAST_ACTIVITY_KEY = "ncb_last_activity";
-const DISPLAY_ID_KEY = "ncb_display_site_id";
+  /* ===================================================
+     🎯 DOM
+     =================================================== */
+  const micBtn         = document.getElementById('micBtn');
+  const muteBtn        = document.getElementById('muteBtn');
+  const muteIcon       = document.getElementById('muteIcon');
+  const mouth          = document.getElementById('mouth');
+  const waves          = document.getElementById('waves');
+  const face           = document.getElementById('face');
+  const aiGlow         = document.getElementById('aiGlow');
+  const statusEl       = document.getElementById('status');
+  const bubble         = document.getElementById('bubble');
+  const userTranscript = document.getElementById('userTranscript');
+  const userText       = document.getElementById('userText');
 
-const EMAILJS_SERVICE_ID  = "service_yipfm4w";
-const EMAILJS_TEMPLATE_ID = "template_qnjojga";
-const EMAILJS_PUBLIC_KEY  = "xoair8XbZ9gKlPryH";
-const ADMIN_EMAIL         = "dovanphuoc124@gmail.com";
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-const MAX_REPORTS_PER_DAY = 4;
-const QUOTA_KEY = "ncb_report_quota";
-const COOLDOWN_MS = 15000;
+  let recognition     = null;
+  let isListening     = false;
+  let isSpeaking      = false;
+  let isProcessing    = false;
+  let isMuted         = false;
+  let vietnameseVoice = null;
+  let chatHistory     = [];
+  let emotionTimeout  = null;
 
-const TURNSTILE_SITEKEY = "0x4AAAAAAGKIbsCOoqg2qN0G";
-const TURNSTILE_ACTION  = "report";
-const GATE_ACTION       = "page-gate";
-const BOT_ACTION        = "bot-verify";
+  const VOLUME_ON_SVG = `
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
+  const VOLUME_OFF_SVG = `
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <line x1="22" y1="9" x2="16" y2="15"></line>
+    <line x1="16" y1="9" x2="22" y2="15"></line>`;
 
-let reportWidgetId = null;
-let turnstileToken  = null;
-let gateWidgetId    = null;
+  /* ===================================================
+     🗣️ GIỌNG NÓI
+     =================================================== */
+  function pickVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+    const viVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('vi'));
+    const preferred =
+      viVoices.find(v => /female|woman|nữ/i.test(v.name)) ||
+      viVoices.find(v => /google/i.test(v.name)) ||
+      viVoices[0];
+    vietnameseVoice = preferred || null;
+  }
+  if ('speechSynthesis' in window) {
+    pickVoice();
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+  }
 
-const MUSIC_VOLUME_KEY = "ncb_music_volume";
-const MUSIC_ENABLED_KEY = "ncb_music_enabled";
-const DEFAULT_VOLUME = 0.8;
+  /* ===================================================
+     😊 HỆ THỐNG CẢM XÚC
+     =================================================== */
+  const EMOTIONS = ['happy', 'sad', 'surprised', 'angry', 'love', 'neutral'];
 
-const HISTORY_KEY = "ncb_report_history";
-const HISTORY_MAX = 50;
-
-if(window.emailjs){
-  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-}
-
-/* =========================================================
-   ID HIỂN THỊ
-   ========================================================= */
-function pickDisplaySiteId(){
-  try{
-    const saved = sessionStorage.getItem(DISPLAY_ID_KEY);
-    if(saved && DISPLAY_SITE_IDS.includes(saved)) return saved;
-  }catch(_){}
-  const idx = Math.floor(Math.random() * DISPLAY_SITE_IDS.length);
-  const picked = DISPLAY_SITE_IDS[idx];
-  try{ sessionStorage.setItem(DISPLAY_ID_KEY, picked); }catch(_){}
-  return picked;
-}
-
-let currentDisplaySiteId = pickDisplaySiteId();
-
-function renderDisplaySiteId(){
-  const a = document.getElementById("gateSiteIdText");
-  const b = document.getElementById("mainSiteIdText");
-  if(a) a.textContent = currentDisplaySiteId;
-  if(b) b.textContent = currentDisplaySiteId;
-}
-
-/* =========================================================
-   SITE_ID CHECK
-   ========================================================= */
-function getSiteIdFromUrl(){
-  try{
-    const url = new URL(window.location.href);
-    return url.searchParams.get("site_id") || "";
-  }catch(_){ return ""; }
-}
-
-function validateSiteIdOrBlock(){
-  const gotId = getSiteIdFromUrl();
-  const gateStatus = document.getElementById("ncbGateStatus");
-
-  if(!gotId){
-    if(gateStatus){
-      gateStatus.textContent = "Thiếu mã truy cập (site_id) trên URL.";
-      gateStatus.classList.add("error");
+  function setEmotion(emotion) {
+    // Xóa cảm xúc cũ
+    EMOTIONS.forEach(e => {
+      face.classList.remove('emotion-' + e);
+      aiGlow.classList.remove(e);
+    });
+    // Thêm cảm xúc mới
+    if (emotion && emotion !== 'neutral') {
+      face.classList.add('emotion-' + emotion);
+      aiGlow.classList.add(emotion);
     }
-    return false;
   }
 
-  if(gotId !== VERIFY_SITE_ID){
-    if(gateStatus){
-      gateStatus.textContent = "Mã truy cập (site_id) không đúng.";
-      gateStatus.classList.add("error");
+  function clearEmotion() {
+    EMOTIONS.forEach(e => {
+      face.classList.remove('emotion-' + e);
+      aiGlow.classList.remove(e);
+    });
+  }
+
+  /* Phân tích cảm xúc từ câu trả lời */
+  function detectEmotion(text) {
+    // Ưu tiên thẻ [emotion:xxx] do AI trả về
+    const tagMatch = text.match(/\[emotion:\s*(happy|sad|surprised|angry|love|neutral)\s*\]/i);
+    if (tagMatch) {
+      return { emotion: tagMatch[1].toLowerCase(), cleanText: text.replace(tagMatch[0], '').trim() };
     }
-    return false;
-  }
-  return true;
-}
 
-function attachSiteIdToUrl(){
-  try{
-    const url = new URL(window.location.href);
-    if(url.searchParams.get("site_id") !== VERIFY_SITE_ID){
-      url.searchParams.set("site_id", VERIFY_SITE_ID);
-      history.replaceState({}, "", url.toString());
+    // Fallback: đoán theo từ khóa
+    const t = text.toLowerCase();
+    let emo = 'neutral';
+    if (/yêu|thương|thích|dễ thương|cute|iu/.test(t)) emo = 'love';
+    else if (/vui|hạnh phúc|tuyệt|hay quá|giỏi|tốt|hihi|haha/.test(t)) emo = 'happy';
+    else if (/buồn|tiếc|chia buồn|đau lòng|không vui/.test(t)) emo = 'sad';
+    else if (/giận|tức|ghét|khó chịu|bực/.test(t)) emo = 'angry';
+    else if (/ồ|wow|thật sao|ngạc nhiên|bất ngờ|ôi/.test(t)) emo = 'surprised';
+
+    return { emotion: emo, cleanText: text };
+  }
+
+  /* ===================================================
+     💬 HIỂN THỊ
+     =================================================== */
+  function showBubble(text) {
+    bubble.textContent = text;
+    bubble.classList.add('show');
+    clearTimeout(bubble._timer);
+    bubble._timer = setTimeout(() => bubble.classList.remove('show'), 8000);
+  }
+
+  function showUserSpeech(text) {
+    userText.textContent = text;
+    userTranscript.classList.add('show');
+  }
+
+  /* ===================================================
+     🔊 NÓI
+     =================================================== */
+  function speak(text) {
+    if (!('speechSynthesis' in window)) {
+      showBubble(text);
+      return;
     }
-  }catch(_){}
-}
-function attachSiteIdToAccessLink(){
-  const a = document.getElementById("accessLink");
-  if(!a) return;
-  try{
-    const url = new URL(a.href);
-    url.searchParams.set("site_id", VERIFY_SITE_ID);
-    a.href = url.toString();
-  }catch(_){}
-}
+    window.speechSynthesis.cancel();
 
-/* =========================================================
-   IDLE
-   ========================================================= */
-function markActivity(){
-  try{ localStorage.setItem(LAST_ACTIVITY_KEY, String(Date.now())); }catch(_){}
-}
-function lastActivityAge(){
-  try{
-    const raw = localStorage.getItem(LAST_ACTIVITY_KEY);
-    const t = parseInt(raw, 10);
-    if(!t || isNaN(t)) return Infinity;
-    return Date.now() - t;
-  }catch(_){ return Infinity; }
-}
-function shouldForceGate(){
-  if(lastActivityAge() === Infinity) return true;
-  return lastActivityAge() > IDLE_RESET_MS;
-}
-
-["click","touchstart","keydown","scroll","mousemove"].forEach(evt => {
-  window.addEventListener(evt, markActivity, { passive: true });
-});
-
-document.addEventListener("visibilitychange", () => {
-  if(document.visibilityState === "visible" && shouldForceGate()){
-    location.reload();
-  }
-});
-
-/* =========================================================
-   MÃ ĐỊNH DANH
-   ========================================================= */
-function generateReportID(){
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  let code = "";
-  for(let i = 0; i < 6; i++){ code += chars.charAt(Math.floor(Math.random() * chars.length)); }
-  return "NCB-" + code;
-}
-
-/* ============ QUOTA ============ */
-function getVietnamDateString(){
-  const now = new Date();
-  const vn = new Date(now.getTime() + (7*60*60*1000));
-  return vn.getUTCFullYear() + "-" + String(vn.getUTCMonth()+1).padStart(2,"0") + "-" + String(vn.getUTCDate()).padStart(2,"0");
-}
-function getQuotaData(){
-  const today = getVietnamDateString();
-  try{
-    const raw = localStorage.getItem(QUOTA_KEY);
-    if(raw){
-      const obj = JSON.parse(raw);
-      if(obj && obj.date === today && typeof obj.count === "number") return { date: today, count: obj.count };
+    if (isMuted) {
+      showBubble(text);
+      return;
     }
-  }catch(_){}
-  const fresh = { date: today, count: 0 };
-  localStorage.setItem(QUOTA_KEY, JSON.stringify(fresh));
-  return fresh;
-}
-function saveQuotaData(data){ localStorage.setItem(QUOTA_KEY, JSON.stringify(data)); }
-function getRemainingReports(){ return Math.max(0, MAX_REPORTS_PER_DAY - getQuotaData().count); }
-function incrementReportCount(){ const q = getQuotaData(); q.count += 1; saveQuotaData(q); }
 
-function updateQuotaBadge(){
-  const badge = document.getElementById("reportQuotaBadge");
-  const text  = document.getElementById("reportQuotaText");
-  if(!badge || !text) return;
-  const remaining = getRemainingReports();
-  if(remaining <= 0){
-    text.textContent = "0/" + MAX_REPORTS_PER_DAY;
-    badge.classList.add("limit-reached");
-    badge.querySelector("span").textContent = "Đã hết lượt hôm nay - reset lúc 00:00 (giờ VN)";
-  } else {
-    text.textContent = remaining + "/" + MAX_REPORTS_PER_DAY;
-    badge.classList.remove("limit-reached");
-    badge.querySelector("span").textContent = "Lượt gửi còn lại hôm nay";
-  }
-  syncSendBtnState();
-}
-setInterval(updateQuotaBadge, 60000);
+    const u = new SpeechSynthesisUtterance(text);
+    if (vietnameseVoice) u.voice = vietnameseVoice;
+    u.lang = 'vi-VN';
+    u.rate = 1.0;
+    u.pitch = 1.15;
+    u.volume = 1;
 
-/* ============ THÔNG BÁO ============ */
-function createNCBNotification(title, content, type="success"){
-  const area = document.getElementById("ncbNotifications");
-  const notice = document.createElement("div");
-  notice.className = "ncbNotice " + type;
-  const h = document.createElement("b"); h.textContent = title;
-  const b = document.createElement("div"); b.textContent = content;
-  const t = document.createElement("small"); t.textContent = new Date().toLocaleString("vi-VN");
-  notice.append(h,b,t);
-  area.appendChild(notice);
-  setTimeout(() => {
-    notice.style.transition = "all .35s";
-    notice.style.opacity = "0"; notice.style.transform = "translateX(40px)";
-    setTimeout(() => notice.remove(), 350);
-  }, 7000);
-}
+    u.onstart = () => {
+      isSpeaking = true;
+      mouth.classList.add('speaking');
+      waves.classList.add('speaking-waves');
+      statusEl.textContent = 'Đang nói...';
+      statusEl.classList.add('active');
+    };
 
-/* =========================================================
-   NÚT GỬI
-   ========================================================= */
-const sendBtn = document.getElementById("sendBtn");
-function syncSendBtnState(){
-  if(!sendBtn) return;
-  if(sendBtn.dataset.sending){ return; }
-  const remaining = getRemainingReports();
-  if(remaining <= 0){
-    sendBtn.disabled = true;
-    sendBtn.textContent = "ĐÃ HẾT LƯỢT HÔM NAY";
-    return;
-  }
-  if(!turnstileToken){
-    sendBtn.disabled = true;
-    sendBtn.textContent = "VUI LÒNG XÁC MINH BẢO MẬT";
-    return;
-  }
-  sendBtn.disabled = false;
-  sendBtn.textContent = "GỬI BÁO CÁO";
-}
-
-/* =========================================================
-   TURNSTILE
-   ========================================================= */
-function renderReportTurnstile(){
-  if(!window.turnstile) return;
-  if(reportWidgetId !== null) return;
-  const c = document.getElementById("turnstile-container");
-  if(!c) return;
-  reportWidgetId = turnstile.render(c, {
-    sitekey: TURNSTILE_SITEKEY,
-    action: TURNSTILE_ACTION,
-    callback: function(token){ turnstileToken = token; syncSendBtnState(); },
-    "error-callback": function(code){ console.warn("[Turnstile form] error:", code); turnstileToken = null; syncSendBtnState(); },
-    "expired-callback": function(){ turnstileToken = null; syncSendBtnState(); }
-  });
-}
-function resetReportTurnstile(){
-  turnstileToken = null;
-  if(window.turnstile && reportWidgetId !== null){
-    try { turnstile.reset(reportWidgetId); } catch(_){}
-  }
-  syncSendBtnState();
-}
-
-function unlockPage(){
-  const gate = document.getElementById("ncbGate");
-  const main = document.getElementById("ncbMain");
-  const settingsBtn = document.getElementById("ncbSettingsBtn");
-  const chatBtn = document.getElementById("ncbChatBtn");
-  if(gate) gate.classList.add("hidden");
-  if(main) main.classList.add("unlocked");
-  if(settingsBtn) settingsBtn.style.display = "flex";
-  if(chatBtn) chatBtn.classList.add("show");
-
-  markActivity();
-  attachSiteIdToUrl();
-  attachSiteIdToAccessLink();
-  updateQuotaBadge();
-  renderReportTurnstile();
-  tryInitMusicAfterUnlock();
-
-  if(window.NCB_BOT_VERIFY && typeof window.NCB_BOT_VERIFY.start === "function"){
-    window.NCB_BOT_VERIFY.start();
-  }
-}
-
-function renderGateTurnstile(){
-  if(!window.turnstile){ return; }
-
-  if(!validateSiteIdOrBlock()){
-    return;
-  }
-
-  const c = document.getElementById("ncbGateTurnstile");
-  if(!c) return;
-  const status = document.getElementById("ncbGateStatus");
-  status.textContent = "Vui lòng xác minh bên dưới…";
-  status.classList.remove("error");
-
-  gateWidgetId = turnstile.render(c, {
-    sitekey: TURNSTILE_SITEKEY,
-    action: GATE_ACTION,
-    callback: function(token){
-      if(!validateSiteIdOrBlock()){
-        return;
+    u.onend = () => {
+      isSpeaking = false;
+      mouth.classList.remove('speaking');
+      waves.classList.remove('speaking-waves');
+      if (!isProcessing && !isListening) {
+        statusEl.textContent = 'Sẵn sàng';
+        statusEl.classList.remove('active');
       }
-      status.textContent = "Xác minh thành công! Đang mở trang…";
-      setTimeout(unlockPage, 350);
-    },
-    "error-callback": function(code){
-      console.warn("[Turnstile gate] error:", code);
-      status.textContent = "Xác minh thất bại. Vui lòng thử lại.";
-      status.classList.add("error");
-      if(window.turnstile && gateWidgetId !== null){
-        try { turnstile.reset(gateWidgetId); } catch(_){}
+      micBtn.disabled = false;
+
+      // Giữ cảm xúc thêm 2s rồi về bình thường
+      clearTimeout(emotionTimeout);
+      emotionTimeout = setTimeout(() => {
+        if (!isSpeaking && !isProcessing) clearEmotion();
+      }, 2500);
+    };
+
+    u.onerror = () => {
+      isSpeaking = false;
+      mouth.classList.remove('speaking');
+      waves.classList.remove('speaking-waves');
+      showBubble(text);
+      micBtn.disabled = false;
+    };
+
+    showBubble(text);
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ===================================================
+     🧠 GỌI GROQ API
+     =================================================== */
+  async function askAI(userSpeech) {
+    chatHistory.push({ role: 'user', content: userSpeech });
+    if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+
+    const messages = [
+      { role: 'system', content: SYSTEM_PROMPT },
+      ...chatHistory
+    ];
+
+    const response = await fetch(GROQ_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${GROQ_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        messages: messages,
+        temperature: 0.85,
+        max_tokens: 220,
+        top_p: 0.9
+      })
+    });
+
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(`API lỗi ${response.status}: ${err.slice(0, 100)}`);
+    }
+
+    const data = await response.json();
+    const rawReply = data.choices?.[0]?.message?.content?.trim();
+    if (!rawReply) throw new Error('API trả về rỗng');
+
+    // Phân tích cảm xúc + tách text sạch
+    const { emotion, cleanText } = detectEmotion(rawReply);
+    const finalText = cleanForSpeech(cleanText);
+
+    chatHistory.push({ role: 'assistant', content: rawReply });
+
+    return { emotion, text: finalText };
+  }
+
+  function cleanForSpeech(text) {
+    return text
+      .replace(/\[emotion:[^\]]+\]/gi, '')
+      .replace(/[\*\_\#\`\>\|]/g, '')
+      .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+      .replace(/[\u{2600}-\u{27BF}]/gu, '')
+      .replace(/[\[\]\(\)\{\}]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* ===================================================
+     🎤 MICRO
+     =================================================== */
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = 'vi-VN';
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      isListening = true;
+      micBtn.classList.add('listening');
+      statusEl.textContent = 'Đang nghe...';
+      statusEl.classList.add('active');
+      userTranscript.classList.remove('show');
+      clearEmotion();
+    };
+
+    recognition.onresult = async (e) => {
+      const speech = e.results[0][0].transcript;
+      isListening = false;
+      micBtn.classList.remove('listening');
+
+      showUserSpeech(speech);
+
+      isProcessing = true;
+      micBtn.disabled = true;
+      face.classList.add('thinking');
+      statusEl.textContent = 'Đang phân tích...';
+      statusEl.classList.add('active');
+
+      try {
+        const { emotion, text } = await askAI(speech);
+        face.classList.remove('thinking');
+        isProcessing = false;
+
+        // ✅ HIỂN THỊ CẢM XÚC TRƯỚC KHI NÓI
+        setEmotion(emotion);
+
+        // Đợi 1 nhịp ngắn để người xem thấy animation cảm xúc
+        setTimeout(() => {
+          speak(text);
+        }, 350);
+      } catch (err) {
+        console.error(err);
+        face.classList.remove('thinking');
+        isProcessing = false;
+        setEmotion('sad');
+        statusEl.textContent = 'Lỗi kết nối';
+        statusEl.classList.add('active');
+        showBubble('Xin lỗi, tôi đang gặp trục trặc kết nối. Bạn thử lại nhé!');
+        setTimeout(() => {
+          statusEl.textContent = 'Sẵn sàng';
+          statusEl.classList.remove('active');
+          clearEmotion();
+        }, 3000);
+        micBtn.disabled = false;
       }
-    },
-    "expired-callback": function(){
-      status.textContent = "Phiên xác minh hết hạn. Vui lòng xác minh lại.";
-      status.classList.add("error");
-    }
-  });
-}
+    };
 
-/* =========================================================
-   NHẠC NỀN
-   ========================================================= */
-const music = document.getElementById("ncbBgMusic");
-const musicToggle = document.getElementById("ncbMusicToggle");
-const volumeSlider = document.getElementById("ncbVolumeSlider");
-const volumeValue  = document.getElementById("ncbVolumeValue");
-const settingsBtn  = document.getElementById("ncbSettingsBtn");
-const settingsPanel = document.getElementById("ncbSettingsPanel");
-const settingsClose = document.getElementById("ncbSettingsClose");
-
-function loadMusicPrefs(){
-  let vol = DEFAULT_VOLUME;
-  let enabled = true;
-  try{
-    const rawVol = localStorage.getItem(MUSIC_VOLUME_KEY);
-    if(rawVol !== null){
-      const n = parseFloat(rawVol);
-      if(!isNaN(n) && n >= 0 && n <= 1) vol = n;
-    }
-    const rawEn = localStorage.getItem(MUSIC_ENABLED_KEY);
-    if(rawEn !== null) enabled = rawEn === "1";
-  }catch(_){}
-  return { vol, enabled };
-}
-
-function applyMusicVolume(vol){
-  if(!music) return;
-  music.volume = Math.max(0, Math.min(1, vol));
-  const pct = Math.round(music.volume * 100);
-  if(volumeValue) volumeValue.textContent = pct + "%";
-  if(volumeSlider){
-    volumeSlider.value = pct;
-    volumeSlider.style.setProperty("--vol", pct + "%");
-  }
-}
-
-function persistMusicPrefs(){
-  try{
-    localStorage.setItem(MUSIC_VOLUME_KEY, String(music.volume));
-    localStorage.setItem(MUSIC_ENABLED_KEY, musicToggle && musicToggle.checked ? "1" : "0");
-  }catch(_){}
-}
-
-function tryPlayMusic(){
-  if(!music || !musicToggle) return;
-  if(!musicToggle.checked) return;
-  const p = music.play();
-  if(p && typeof p.catch === "function"){
-    p.catch(err => { console.warn("[Music] autoplay blocked:", err && err.message); });
-  }
-}
-
-if(music){
-  music.addEventListener("ended", function(){
-    if(!musicToggle || !musicToggle.checked) return;
-    try { music.currentTime = 0; } catch(_) {}
-    const p = music.play();
-    if(p && typeof p.catch === "function"){
-      p.catch(err => { console.warn("[Music] replay blocked:", err && err.message); });
-    }
-  });
-}
-
-let musicInitDone = false;
-function tryInitMusicAfterUnlock(){
-  if(musicInitDone) return;
-  musicInitDone = true;
-
-  const prefs = loadMusicPrefs();
-  if(musicToggle) musicToggle.checked = prefs.enabled;
-  applyMusicVolume(prefs.vol);
-  tryPlayMusic();
-
-  const resumeOnFirstGesture = () => {
-    if(musicToggle && musicToggle.checked && music && music.paused){
-      const p = music.play();
-      if(p && typeof p.catch === "function") p.catch(()=>{});
-    }
-    document.removeEventListener("click", resumeOnFirstGesture);
-    document.removeEventListener("touchstart", resumeOnFirstGesture);
-  };
-  document.addEventListener("click", resumeOnFirstGesture, { passive: true });
-  document.addEventListener("touchstart", resumeOnFirstGesture, { passive: true });
-}
-
-function openSettings(){ if(settingsPanel) settingsPanel.classList.add("open"); }
-function closeSettings(){ if(settingsPanel) settingsPanel.classList.remove("open"); }
-if(settingsBtn){
-  settingsBtn.addEventListener("click", () => {
-    if(settingsPanel && settingsPanel.classList.contains("open")) closeSettings();
-    else openSettings();
-  });
-}
-if(settingsClose){ settingsClose.addEventListener("click", closeSettings); }
-
-if(musicToggle){
-  musicToggle.addEventListener("change", () => {
-    if(musicToggle.checked){
-      if(music && music.currentTime >= music.duration - 0.5){
-        try { music.currentTime = 0; } catch(_) {}
+    recognition.onerror = (e) => {
+      console.warn('Speech error:', e.error);
+      isListening = false;
+      micBtn.classList.remove('listening');
+      if (e.error === 'not-allowed') {
+        statusEl.textContent = 'Cần quyền micro';
+        showBubble('Bạn cần cho phép trình duyệt dùng micro nhé!');
+      } else if (e.error === 'no-speech') {
+        statusEl.textContent = 'Không nghe thấy gì';
+      } else {
+        statusEl.textContent = 'Lỗi: ' + e.error;
       }
-      tryPlayMusic();
-    } else if(music){
-      music.pause();
-    }
-    persistMusicPrefs();
-  });
-}
-
-if(volumeSlider){
-  volumeSlider.addEventListener("input", () => {
-    const pct = parseInt(volumeSlider.value, 10) || 0;
-    applyMusicVolume(pct / 100);
-    volumeSlider.style.setProperty("--vol", pct + "%");
-    if(volumeValue) volumeValue.textContent = pct + "%";
-  });
-  volumeSlider.addEventListener("change", persistMusicPrefs);
-}
-
-/* =========================================================
-   LỊCH SỬ BÁO CÁO
-   ========================================================= */
-function loadHistory(){
-  try{
-    const raw = localStorage.getItem(HISTORY_KEY);
-    if(!raw) return [];
-    const arr = JSON.parse(raw);
-    if(!Array.isArray(arr)) return [];
-    return arr;
-  }catch(_){ return []; }
-}
-function saveHistory(list){
-  try{
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
-  }catch(_){}
-}
-function pushHistory(item){
-  const list = loadHistory();
-  list.unshift(item);
-  while(list.length > HISTORY_MAX) list.pop();
-  saveHistory(list);
-}
-
-function escapeHtml(s){
-  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-const historyModal = document.getElementById("ncbHistoryModal");
-const historyList = document.getElementById("ncbHistoryList");
-const historyClose = document.getElementById("ncbHistoryClose");
-
-function renderHistoryList(){
-  const list = loadHistory();
-  if(!list.length){
-    historyList.innerHTML =
-      '<div class="ncbHistoryEmpty">' +
-      '<b>Chưa có báo cáo nào</b>' +
-      'Bạn chưa gửi báo cáo nào trên thiết bị này.' +
-      '</div>';
-    return;
-  }
-  historyList.innerHTML = list.map((it, idx) => {
-    const title = it.tieu_de || "(Không có tiêu đề)";
-    const type = it.loai_yeu_cau || "";
-    const time = it.thoi_gian || "";
-    const id = it.ma_bao_cao || "";
-    return (
-      '<div class="ncbHistoryItem" data-idx="' + idx + '">' +
-        '<div class="hi-top">' +
-          '<span class="hi-id">' + escapeHtml(id) + '</span>' +
-          '<span class="hi-status">Đã gửi</span>' +
-        '</div>' +
-        '<div class="hi-title">' + escapeHtml(title) + '</div>' +
-        '<div class="hi-meta">' +
-          '<span class="hi-type">' + escapeHtml(type) + '</span>' +
-          '<span>' + escapeHtml(time) + '</span>' +
-        '</div>' +
-      '</div>'
-    );
-  }).join("");
-}
-
-function openHistoryModal(){
-  renderHistoryList();
-  if(historyModal) historyModal.classList.add("open");
-}
-function closeHistoryModal(){
-  if(historyModal) historyModal.classList.remove("open");
-}
-
-if(historyClose){ historyClose.addEventListener("click", closeHistoryModal); }
-if(historyModal){
-  historyModal.addEventListener("click", (e) => {
-    if(e.target === historyModal) closeHistoryModal();
-  });
-}
-if(historyList){
-  historyList.addEventListener("click", (e) => {
-    const item = e.target.closest(".ncbHistoryItem");
-    if(!item) return;
-    const idx = parseInt(item.getAttribute("data-idx"), 10);
-    const list = loadHistory();
-    const data = list[idx];
-    if(data) openDetailModal(data);
-  });
-}
-
-/* =========================================================
-   MODAL CHI TIẾT
-   ========================================================= */
-const detailModal = document.getElementById("ncbDetailModal");
-const detailBody = document.getElementById("ncbDetailBody");
-const detailClose = document.getElementById("ncbDetailClose");
-
-function buildDetailRow(label, value, opts){
-  const isMono = opts && opts.mono;
-  const isDesc = opts && opts.desc;
-  const safe = escapeHtml(value || "");
-  const cls = "value" + (isMono ? " mono" : "") + (isDesc ? " desc" : "");
-  return (
-    '<div class="ncbDetailField">' +
-      '<label>' + escapeHtml(label) + '</label>' +
-      '<div class="' + cls + '">' + safe + '</div>' +
-    '</div>'
-  );
-}
-
-function openDetailModal(data){
-  detailBody.innerHTML =
-    buildDetailRow("Mã định danh", data.ma_bao_cao || "—", { mono:true }) +
-    buildDetailRow("Loại yêu cầu", data.loai_yeu_cau || "—") +
-    buildDetailRow("Tên người gửi", data.ten || "—") +
-    buildDetailRow("Email liên hệ", data.email_lien_he || "—") +
-    buildDetailRow("Phiên bản", data.phien_ban || "—") +
-    buildDetailRow("Tiêu đề", data.tieu_de || "—") +
-    buildDetailRow("Mô tả chi tiết", data.mo_ta || "—", { desc:true }) +
-    buildDetailRow("Thời gian gửi", data.thoi_gian || "—") +
-    buildDetailRow("Trạng thái", "Đã gửi thành công");
-  if(detailModal) detailModal.classList.add("open");
-}
-function closeDetailModal(){
-  if(detailModal) detailModal.classList.remove("open");
-}
-
-if(detailClose){ detailClose.addEventListener("click", closeDetailModal); }
-if(detailModal){
-  detailModal.addEventListener("click", (e) => {
-    if(e.target === detailModal) closeDetailModal();
-  });
-}
-
-document.addEventListener("keydown", (e) => {
-  if(e.key === "Escape"){
-    closeHistoryModal();
-    closeDetailModal();
-  }
-});
-
-/* =========================================================
-   CLICK 2 CARD
-   ========================================================= */
-document.getElementById("cardNewReport").addEventListener("click", () => {
-  const panel = document.getElementById("reportPanel");
-  if(panel){
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => {
-      const firstInput = document.querySelector('#reportForm input[name="ten"]');
-      if(firstInput) firstInput.focus({ preventScroll: true });
-    }, 500);
-  }
-});
-
-document.getElementById("cardHistory").addEventListener("click", () => {
-  openHistoryModal();
-});
-
-/* =========================================================
-   FORM GỬI BÁO CÁO
-   ========================================================= */
-const form = document.getElementById("reportForm");
-const emailField = document.getElementById("emailField");
-let formSending = false;
-
-function isValidEmail(v){
-  if(!v) return false;
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-}
-
-if(emailField) emailField.addEventListener("input", () => emailField.classList.remove("invalid"));
-if(form) form.addEventListener("reset", () => {
-  setTimeout(() => {
-    if(emailField) emailField.classList.remove("invalid");
-    resetReportTurnstile();
-  }, 10);
-});
-
-if(form) form.addEventListener("submit", async function(e){
-  e.preventDefault();
-  if(formSending) return;
-
-  const data = Object.fromEntries(new FormData(form));
-  const emailValue = (data.email_lien_he || "").trim();
-  document.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
-
-  let hasError = false, errorMsg = "";
-  if(!data.ten || !data.ten.trim()){ form.querySelector('[name="ten"]').classList.add("invalid"); hasError = true; errorMsg = "Vui lòng nhập tên người gửi."; }
-  if(!emailValue){ emailField.classList.add("invalid"); emailField.focus(); createNCBNotification("THIẾU THÔNG TIN","Bắt buộc phải điền email liên hệ.","error"); return; }
-  if(!isValidEmail(emailValue)){ emailField.classList.add("invalid"); emailField.focus(); createNCBNotification("EMAIL KHÔNG HỢP LỆ","Email không đúng định dạng. Ví dụ: tenban@gmail.com","error"); return; }
-  if(!data.phien_ban || !data.phien_ban.trim()){ form.querySelector('[name="phien_ban"]').classList.add("invalid"); hasError = true; errorMsg = "Vui lòng nhập phiên bản NCB AI."; }
-  if(!data.tieu_de || !data.tieu_de.trim()){ form.querySelector('[name="tieu_de"]').classList.add("invalid"); hasError = true; errorMsg = "Vui lòng nhập tiêu đề lỗi."; }
-  if(!data.mo_ta || !data.mo_ta.trim()){ form.querySelector('[name="mo_ta"]').classList.add("invalid"); hasError = true; errorMsg = "Vui lòng nhập mô tả chi tiết."; }
-  if(hasError){ createNCBNotification("THIẾU THÔNG TIN", errorMsg, "error"); return; }
-
-  if(!turnstileToken){
-    createNCBNotification("CHƯA XÁC MINH","Vui lòng hoàn thành xác minh bảo mật trước khi gửi.","error");
-    syncSendBtnState();
-    return;
-  }
-
-  if(getRemainingReports() <= 0){
-    createNCBNotification("ĐÃ HẾT LƯỢT","Thiết bị này đã gửi đủ " + MAX_REPORTS_PER_DAY + " báo cáo hôm nay.\nVui lòng quay lại sau 00:00 (giờ Việt Nam).","error");
-    updateQuotaBadge(); return;
-  }
-
-  const now = Date.now();
-  const last = parseInt(localStorage.getItem("ncb_last_report") || "0", 10);
-  if(now - last < COOLDOWN_MS){
-    const wait = Math.ceil((COOLDOWN_MS - (now - last)) / 1000);
-    createNCBNotification("Chờ chút","Vui lòng đợi " + wait + "s trước khi gửi tiếp.","error");
-    return;
-  }
-
-  if(!window.emailjs){
-    createNCBNotification("LỖI HỆ THỐNG","Không tải được EmailJS. Kiểm tra mạng rồi thử lại.","error");
-    return;
-  }
-
-  const reportID = generateReportID();
-  const thoiGian = new Date().toLocaleString("vi-VN", { hour12: false });
-
-  const historyItem = {
-    ma_bao_cao: reportID,
-    loai_yeu_cau: data.loai_yeu_cau,
-    ten: data.ten.trim(),
-    email_lien_he: emailValue,
-    phien_ban: data.phien_ban.trim(),
-    tieu_de: data.tieu_de.trim(),
-    mo_ta: data.mo_ta.trim(),
-    thoi_gian: thoiGian,
-    site_id: VERIFY_SITE_ID,
-    created_at: now
-  };
-
-  const templateParams = {
-    website_id: VERIFY_SITE_ID,
-    display_site_id: currentDisplaySiteId,
-    ten: historyItem.ten,
-    email_lien_he: historyItem.email_lien_he,
-    loai_yeu_cau: historyItem.loai_yeu_cau,
-    phien_ban: historyItem.phien_ban,
-    tieu_de: historyItem.tieu_de,
-    mo_ta: historyItem.mo_ta,
-    ma_bao_cao: reportID,
-    thoi_gian: thoiGian,
-    name: historyItem.ten,
-    email: historyItem.email_lien_he,
-    from_name: "NCB AI SUPPORT",
-    to_name: "Admin Nguyễn Công Bằng",
-    to_email: ADMIN_EMAIL,
-    turnstile_token: turnstileToken,
-    subject: "[NCB AI SUPPORT][" + VERIFY_SITE_ID + "] " + historyItem.loai_yeu_cau + " — " + reportID,
-    message:
-      "ID XÁC MINH: " + VERIFY_SITE_ID +
-      "\nID HIỂN THỊ: " + currentDisplaySiteId +
-      "\nMÃ ĐỊNH DANH: " + reportID +
-      "\nTiêu đề: " + historyItem.tieu_de +
-      "\n\n" + historyItem.mo_ta +
-      "\n\nEmail liên hệ: " + historyItem.email_lien_he
-  };
-
-  formSending = true;
-  sendBtn.dataset.sending = "1";
-  sendBtn.disabled = true;
-  sendBtn.textContent = "ĐANG GỬI...";
-
-  try {
-    const result = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, { publicKey: EMAILJS_PUBLIC_KEY });
-    if(result && (result.status === 200 || result.text === "OK")){
-      incrementReportCount();
-      updateQuotaBadge();
-      pushHistory(historyItem);
-
-      const newRemaining = getRemainingReports();
-      createNCBNotification("GỬI THÀNH CÔNG",
-        "Mã định danh: " + reportID +
-        "\nLoại: " + historyItem.loai_yeu_cau +
-        "\nThời gian: " + thoiGian +
-        "\nCòn lại hôm nay: " + newRemaining + "/" + MAX_REPORTS_PER_DAY +
-        "\nBạn có thể xem lại trong mục Lịch sử báo cáo lỗi.",
-        "success");
-
-      form.reset();
-      document.querySelector('[name="phien_ban"]').value = "1.5.1";
-      localStorage.setItem("ncb_last_report", String(Date.now()));
-    } else {
-      createNCBNotification("GỬI THẤT BẠI","EmailJS không xác nhận gửi thành công. Vui lòng thử lại.","error");
-    }
-  } catch(err){
-    console.error("[EmailJS error]", err);
-    let errMsg = "Không thể gửi email.";
-    if(err && err.text){ errMsg = "Lỗi: " + err.text; }
-    else if(err && err.message){ errMsg = "Lỗi: " + err.message; }
-    if(String(errMsg).toLowerCase().includes("service") || err?.status === 412){ errMsg += "\n(Service ID hoặc Public Key chưa đúng)"; }
-    else if(String(errMsg).toLowerCase().includes("template") || err?.status === 400){ errMsg += "\n(Template ID hoặc biến trong template chưa đúng)"; }
-    else if(err?.status === 403){ errMsg += "\n(Public Key bị từ chối — kiểm tra domain trong EmailJS)"; }
-    createNCBNotification("GỬI THẤT BẠI", errMsg, "error");
-  } finally {
-    formSending = false;
-    delete sendBtn.dataset.sending;
-    resetReportTurnstile();
-    updateQuotaBadge();
-    syncSendBtnState();
-  }
-});
-
-/* =========================================================
-   KHUNG THÔNG BÁO – NÚT ĐÓNG
-   ========================================================= */
-const officialBanner = document.getElementById("ncbOfficialBanner");
-const bannerClose = document.getElementById("ncbBannerClose");
-if(bannerClose){
-  bannerClose.addEventListener("click", () => {
-    if(officialBanner){
-      officialBanner.style.transition = "opacity .25s ease, transform .25s ease";
-      officialBanner.style.opacity = "0";
-      officialBanner.style.transform = "translateX(30px)";
       setTimeout(() => {
-        officialBanner.classList.add("hidden");
-      }, 250);
-    }
-  });
-}
+        if (!isSpeaking && !isProcessing) {
+          statusEl.textContent = 'Sẵn sàng';
+          statusEl.classList.remove('active');
+        }
+      }, 2500);
+    };
 
-/* =========================================================
-   XÁC MINH CON NGƯỜI ĐỊNH KỲ (sau khi đã vào website)
-   ========================================================= */
-window.NCB_BOT_VERIFY = (function(){
-  const SHOW_AFTER_MS = 120000;
-  let botWidgetId = null;
-  let botToken = null;
-  let botTimer = null;
-  let isOpen = false;
-
-  const botModal     = document.getElementById("ncbBotVerifyModal");
-  const botContainer = document.getElementById("ncbBotTurnstile");
-  const botStatus    = document.getElementById("ncbBotStatus");
-  const botConfirm   = document.getElementById("ncbBotConfirm");
-
-  function updateBtn(){
-    if(!botConfirm) return;
-    if(botToken){
-      botConfirm.disabled = false;
-      botStatus.textContent = "Xác minh thành công. Nhấn XÁC NHẬN để tiếp tục.";
-      botStatus.classList.remove("error");
-    } else {
-      botConfirm.disabled = true;
-      botStatus.textContent = "Vui lòng hoàn thành xác minh…";
-    }
-  }
-
-  function renderTurnstile(){
-    if(!window.turnstile) return;
-    if(botWidgetId !== null) return;
-    if(!botContainer) return;
-    botWidgetId = turnstile.render(botContainer, {
-      sitekey: TURNSTILE_SITEKEY,
-      action: BOT_ACTION,
-      callback: function(token){
-        botToken = token;
-        updateBtn();
-      },
-      "error-callback": function(code){
-        console.warn("[Turnstile bot] error:", code);
-        botToken = null;
-        botStatus.textContent = "Xác minh thất bại. Vui lòng thử lại.";
-        botStatus.classList.add("error");
-        updateBtn();
-      },
-      "expired-callback": function(){
-        botToken = null;
-        botStatus.textContent = "Phiên xác minh hết hạn. Vui lòng xác minh lại.";
-        botStatus.classList.add("error");
-        updateBtn();
+    recognition.onend = () => {
+      isListening = false;
+      micBtn.classList.remove('listening');
+      if (!isSpeaking && !isProcessing) {
+        statusEl.textContent = 'Sẵn sàng';
+        statusEl.classList.remove('active');
       }
-    });
-  }
-
-  function showModal(){
-    if(isOpen) return;
-    if(!botModal) return;
-    const gate = document.getElementById("ncbGate");
-    if(gate && !gate.classList.contains("hidden")) return;
-
-    isOpen = true;
-    botModal.classList.add("open");
-    renderTurnstile();
-  }
-
-  function hideModal(){
-    if(!botModal) return;
-    botModal.classList.remove("open");
-    isOpen = false;
-    botToken = null;
-    if(window.turnstile && botWidgetId !== null){
-      try { turnstile.reset(botWidgetId); } catch(_){}
-    }
-    updateBtn();
-  }
-
-  function scheduleNext(){
-    if(botTimer) clearTimeout(botTimer);
-    botTimer = setTimeout(showModal, SHOW_AFTER_MS);
-  }
-
-  function start(){
-    scheduleNext();
-  }
-
-  if(botConfirm){
-    botConfirm.addEventListener("click", function(){
-      if(!botToken){
-        botStatus.textContent = "Chưa xác minh xong.";
-        botStatus.classList.add("error");
-        return;
-      }
-      hideModal();
-      scheduleNext();
-    });
-  }
-
-  return { start: start };
-})();
-
-/* =========================================================
-   CHAT AI — Gọi qua proxy /api/groq (tránh CORS)
-   ========================================================= */
-(function(){
-  const chatBtn = document.getElementById("ncbChatBtn");
-  const chatModal = document.getElementById("ncbChatModal");
-  const chatClose = document.getElementById("ncbChatClose");
-  const chatMessages = document.getElementById("ncbChatMessages");
-  const chatInput = document.getElementById("ncbChatInput");
-  const chatSend = document.getElementById("ncbChatSend");
-
-  if(!chatBtn || !chatModal) return;
-
-  // Gọi proxy nội bộ (cùng domain) — proxy sẽ gọi Groq
-  const CHAT_API_URL = "/api/groq";
-  const CHAT_MODEL   = "llama-3.3-70b-versatile";
-
-  const CHAT_SYSTEM_PROMPT =
-    "Bạn là một người bạn thân thiện, vui vẻ, nhiệt tình. Hãy trò chuyện với người dùng như một người bạn thực sự: quan tâm, lắng nghe, chia sẻ. " +
-    "TUYỆT ĐỐI KHÔNG hỗ trợ viết code, lập trình, sửa lỗi code. " +
-    "Nếu người dùng hỏi về code, hãy lịch sự từ chối và khuyên họ dùng mục Báo cáo lỗi hoặc hỏi vấn đề khác. " +
-    "Các câu hỏi khác thì trả lời thân thiện, tự nhiên, xưng 'mình' - gọi 'bạn'.";
-
-  let chatHistory = [];
-  let isSending = false;
-  let sessionGreeted = false;
-
-  function scrollChatToBottom(){
-    if(chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-
-  function addMessage(role, text, extraClass){
-    const el = document.createElement("div");
-    el.className = "chat-msg " + role + (extraClass ? " " + extraClass : "");
-    el.textContent = text;
-    chatMessages.appendChild(el);
-    scrollChatToBottom();
-    return el;
-  }
-
-  function addTyping(){
-    const el = document.createElement("div");
-    el.className = "chat-msg typing";
-    el.id = "ncbTypingIndicator";
-    el.textContent = "Đang trả lời…";
-    chatMessages.appendChild(el);
-    scrollChatToBottom();
-    return el;
-  }
-  function removeTyping(){
-    const el = document.getElementById("ncbTypingIndicator");
-    if(el) el.remove();
-  }
-
-  function greetIfNeeded(){
-    if(sessionGreeted) return;
-    sessionGreeted = true;
-    addMessage("bot",
-      "Chào bạn! Mình là NCB AI — rất vui được trò chuyện với bạn. " +
-      "Bạn muốn kể mình nghe gì hôm nay? " +
-      "(Lưu ý: mình là bạn trò chuyện, không hỗ trợ code nhé!)"
-    );
-  }
-
-  function openChat(){
-    chatModal.classList.add("open");
-    greetIfNeeded();
-    setTimeout(() => { if(chatInput) chatInput.focus(); }, 200);
-  }
-  function closeChat(){
-    chatModal.classList.remove("open");
-  }
-
-  chatBtn.addEventListener("click", openChat);
-  if(chatClose) chatClose.addEventListener("click", closeChat);
-  chatModal.addEventListener("click", (e) => {
-    if(e.target === chatModal) closeChat();
-  });
-
-  async function sendMessage(){
-    if(isSending) return;
-    const text = (chatInput.value || "").trim();
-    if(!text) return;
-
-    chatInput.value = "";
-    chatInput.style.height = "auto";
-    addMessage("user", text);
-    chatHistory.push({ role: "user", content: text });
-
-    isSending = true;
-    chatSend.disabled = true;
-    addTyping();
-
-    try {
-      const messages = [
-        { role: "system", content: CHAT_SYSTEM_PROMPT },
-        ...chatHistory.slice(-12)
-      ];
-
-      const res = await fetch(CHAT_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: CHAT_MODEL, messages })
-      });
-
-      removeTyping();
-
-      if(!res.ok){
-        const errText = await res.text().catch(() => "");
-        console.warn("[Chat AI] HTTP", res.status, errText);
-        addMessage("bot",
-          "Xin lỗi bạn, mình đang gặp chút trục trặc khi trả lời. " +
-          "Bạn thử lại sau một lát nhé!",
-          "error"
-        );
-        return;
-      }
-
-      const data = await res.json();
-      let reply = "";
-      if(data && data.choices && data.choices[0] && data.choices[0].message){
-        reply = data.choices[0].message.content || "";
-      }
-
-      reply = (reply || "").trim();
-      if(!reply){
-        reply = "Mình chưa nghe rõ ý bạn, bạn nói lại giúp mình nhé!";
-      }
-
-      addMessage("bot", reply);
-      chatHistory.push({ role: "assistant", content: reply });
-
-    } catch(err){
-      removeTyping();
-      console.error("[Chat AI] error:", err);
-      addMessage("bot",
-        "Xin lỗi bạn, kết nối đang bị gián đoạn. Bạn thử lại sau một chút nhé!",
-        "error"
-      );
-    } finally {
-      isSending = false;
-      chatSend.disabled = false;
-      if(chatInput) chatInput.focus();
-    }
-  }
-
-  if(chatSend) chatSend.addEventListener("click", sendMessage);
-
-  if(chatInput){
-    chatInput.addEventListener("keydown", (e) => {
-      if(e.key === "Enter" && !e.shiftKey){
-        e.preventDefault();
-        sendMessage();
-      }
-    });
-    chatInput.addEventListener("input", () => {
-      chatInput.style.height = "auto";
-      chatInput.style.height = Math.min(chatInput.scrollHeight, 90) + "px";
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if(e.key === "Escape" && chatModal.classList.contains("open")){
-      closeChat();
-    }
-  });
-})();
-
-/* =========================================================
-   KHỞI ĐỘNG
-   ========================================================= */
-window.addEventListener("DOMContentLoaded", () => {
-  renderDisplaySiteId();
-
-  if(shouldForceGate()){
-    try{
-      localStorage.removeItem(LAST_ACTIVITY_KEY);
-      sessionStorage.removeItem(DISPLAY_ID_KEY);
-    }catch(_){}
-    currentDisplaySiteId = pickDisplaySiteId();
-    renderDisplaySiteId();
-  }
-
-  updateQuotaBadge();
-  syncSendBtnState();
-  attachSiteIdToAccessLink();
-
-  const prefs = loadMusicPrefs();
-  if(musicToggle) musicToggle.checked = prefs.enabled;
-  applyMusicVolume(prefs.vol);
-
-  if(window.turnstile){
-    renderGateTurnstile();
+    };
   } else {
-    window.onloadTurnstileCallback = renderGateTurnstile;
+    statusEl.textContent = 'Trình duyệt không hỗ trợ micro';
+    showBubble('Trình duyệt của bạn không hỗ trợ micro. Hãy dùng Chrome hoặc Edge!');
   }
-});
 
-document.addEventListener("contextmenu", function(e){
-  if(e.target.tagName === "IMG" || e.target.closest("a.accessButton")){
-    e.preventDefault();
-  }
-}, false);
+  /* ===================================================
+     🖱️ SỰ KIỆN
+     =================================================== */
+  micBtn.addEventListener('click', () => {
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      return;
+    }
+    if (isProcessing) return;
+    if (!recognition) {
+      speak('Trình duyệt của bạn không hỗ trợ nhận giọng nói.');
+      return;
+    }
+    if (isListening) {
+      recognition.stop();
+    } else {
+      try { recognition.start(); }
+      catch (err) { recognition.stop(); }
+    }
+  });
+
+  muteBtn.addEventListener('click', () => {
+    isMuted = !isMuted;
+    muteIcon.innerHTML = isMuted ? VOLUME_OFF_SVG : VOLUME_ON_SVG;
+    muteBtn.classList.toggle('muted', isMuted);
+    muteBtn.title = isMuted ? 'Bật giọng nói' : 'Tắt giọng nói';
+    if (isMuted) window.speechSynthesis.cancel();
+  });
+
+  window.addEventListener('load', () => {
+    setTimeout(pickVoice, 300);
+    setTimeout(() => {
+      showBubble('Xin chào! Tôi là Bằng. Nhấn micro để trò chuyện nhé!');
+      setEmotion('happy');
+      setTimeout(() => clearEmotion(), 2500);
+    }, 500);
+  });
 </script>
-
 </body>
 </html>
